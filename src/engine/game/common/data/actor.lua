@@ -177,6 +177,8 @@ function Actor:onTextSound(node, state) end
 function Actor:getTargetSpriteOffset() return unpack(self.target_offset) end
 function Actor:getReviveSongSpotlightOffset() return unpack(self.spotlight_offset) end
 
+function Actor:canBlush() return self.can_blush end
+
 -- Misc Functions
 function Actor:createSprite()
     return ActorSprite(self)
