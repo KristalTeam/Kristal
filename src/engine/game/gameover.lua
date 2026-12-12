@@ -11,7 +11,12 @@ function GameOver:init(x, y)
     self.soul_blur = Assets.getTexture("player/heart_blur")
 
     if not Game:isLight() then
-        self.screenshot = love.graphics.newImage(SCREEN_CANVAS:newImageData())
+        local major, _, _, _ = love.getVersion()
+        if major >= 12 then
+            self.screenshot = love.graphics.newImage(love.graphics.readbackTexture(SCREEN_CANVAS))
+        else
+            self.screenshot = love.graphics.newImage(SCREEN_CANVAS:newImageData())
+        end
     end
 
     self.music = Music()
