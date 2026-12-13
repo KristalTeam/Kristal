@@ -10,6 +10,8 @@ local transformStack = {}
 local transform = love.math.newTransform()
 
 local old_reset = love.graphics.reset
+local old_setCanvas = love.graphics.setCanvas
+local current_canvas_args = nil
 
 function graphics.reset()
     old_reset()
@@ -48,7 +50,6 @@ function graphics.printfOutline(text, x, y, outline, limit, align, r, sx, sy, ox
 
     Draw.setColor(0, 0, 0)
 
-    local drawn = {}
     for i = -(outline or 1), (outline or 1) do
         for j = -(outline or 1), (outline or 1) do
             if i ~= 0 or j ~= 0 then
@@ -99,7 +100,7 @@ function graphics.pop()
         transform = item.transform
         love.graphics.setBackgroundColor(item.backgroundColor)
         love.graphics.setBlendMode(unpack(item.blendMode))
-        love.graphics.setCanvas(item.canvas)
+        love.graphics.setCanvas(unpack(item.canvas))
         love.graphics.setFont(item.font)
         love.graphics.setColorMask(unpack(item.colorMask))
         love.graphics.setShader(item.shader)
@@ -116,7 +117,7 @@ function graphics.push(stack)
             transform = transform,
             backgroundColor = { love.graphics.getBackgroundColor() },
             blendMode = { love.graphics.getBlendMode() },
-            canvas = love.graphics.getCanvas(),
+            canvas = current_canvas_args,
             font = love.graphics.getFont(),
             colorMask = { love.graphics.getColorMask() },
             shader = love.graphics.getShader()
@@ -125,6 +126,11 @@ function graphics.push(stack)
     end
     table.insert(transformStack, 1, item)
     transform = transform:clone()
+end
+
+function graphics.setCanvas(...)
+    current_canvas_args = { ... }
+    old_setCanvas(...)
 end
 
 function graphics.getStackDepth()
