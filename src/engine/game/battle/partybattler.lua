@@ -53,7 +53,8 @@ function PartyBattler:init(chara, x, y)
     self.darken_timer = 0
     self.darken_fx = self:addFX(RecolorFX())
 
-    self.target_sprite = Sprite("ui/battle/chartarget")
+    local offset_x, offset_y = self.actor:getTargetSpriteOffset()
+    self.target_sprite = Sprite("ui/battle/chartarget", offset_x, offset_y)
     self.target_sprite:play(10 / 30)
     self.target_sprite.visible = false
     self:addChild(self.target_sprite)
@@ -174,7 +175,7 @@ function PartyBattler:hurt(amount, exact, color, options)
     end
 
     if (self.chara:getHealth() <= 0) then
-        self:statusMessage("msg", swoon and "swoon" or "down", color, true)
+        self:statusMessage("msg", swoon and "swoon" or "down", COLORS.red, true)
     else
         self:statusMessage("damage", amount, color, true)
     end
@@ -314,12 +315,12 @@ function PartyBattler:heal(amount, sparkle_color, show_up, playsound)
     self:checkHealth(false)
 
     if max_hp then
-        self:statusMessage("msg", "max", nil, nil, 8)
+        self:statusMessage("msg", "max", COLORS.lime, nil, 8)
     else
         if show_up and was_down ~= self.is_down then
-            self:statusMessage("msg", "up", nil, nil, 1)
+            self:statusMessage("msg", "up", COLORS.lime, nil, 1)
         else
-            self:statusMessage("heal", amount, { 0, 1, 0 }, nil, show_up and 1 or 8)
+            self:statusMessage("heal", amount, COLORS.lime, nil, show_up and 1 or 8)
         end
     end
 
@@ -399,7 +400,31 @@ function PartyBattler:resetSprite()
     end
 end
 
---- Sets the battler's sprite for performing ACTs, including the additional flash effect
+--- Creates an "acting effect" (flash and two afterimages)
+---@param sprite?   string
+---@param ox?       number
+---@param oy?       number
+function PartyBattler:actEffect(sprite, ox, oy)
+    local x = self.x - (self.actor:getWidth() / 2 - ox) * 2
+    local y = self.y - (self.actor:getHeight() - oy) * 2
+    local flash = FlashFade(sprite, x, y)
+    flash:setOrigin(0, 0)
+    flash:setScale(self:getScale())
+    self.parent:addChild(flash)
+
+    local afterimage1 = AfterImage(self, 1)
+    local afterimage2 = AfterImage(self, 0.6)
+    afterimage1.physics.speed_x = 2.5
+    afterimage2.physics.speed_x = 5
+
+    afterimage1.layer = afterimage1.layer - 1
+    afterimage2.layer = afterimage1.layer - 1
+
+    self:addChild(afterimage1)
+    self:addChild(afterimage2)
+end
+
+--- Sets the battler's sprite for performing ACTs, including the additional acting effect
 --- Acts as a shorthand of [`ActorSprite:setCustomSprite()`](lua://ActorSprite.setCustomSprite) and [`ActorSprite:play()`](lua://ActorSprite.play)
 ---@param sprite?   string
 ---@param ox?       number
@@ -408,25 +433,8 @@ end
 ---@param loop?     boolean
 ---@param after?    fun(ActorSprite)
 function PartyBattler:setActSprite(sprite, ox, oy, speed, loop, after)
-
     self:setCustomSprite(sprite, ox, oy, speed, loop, after)
-
-    local x = self.x - (self.actor:getWidth() / 2 - ox) * 2
-    local y = self.y - (self.actor:getHeight() - oy) * 2
-    local flash = FlashFade(sprite, x, y)
-    flash:setOrigin(0, 0)
-    flash:setScale(self:getScale())
-    self.parent:addChild(flash)
-
-    local afterimage1 = AfterImage(self, 0.5)
-    local afterimage2 = AfterImage(self, 0.6)
-    afterimage1.physics.speed_x = 2.5
-    afterimage2.physics.speed_x = 5
-
-    afterimage2.layer = afterimage1.layer - 1
-
-    self:addChild(afterimage1)
-    self:addChild(afterimage2)
+    self:actEffect(sprite, ox, oy)
 end
 
 --- Shorthand for [`ActorSprite:setSprite()`](lua://ActorSprite.setSprite) and [`ActorSprite:play()`](lua://ActorSprite.play)

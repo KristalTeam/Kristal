@@ -186,23 +186,25 @@ end
 ---@param bool          boolean New tired state
 ---@param hide_message? boolean Hides the "TIRED" or "AWAKE" message (if it would otherwise have been shown) if set to `true`.
 function EnemyBattler:setTired(bool, hide_message)
-    local old_tired = self.tired
+    local old_tired = self:isTired()
     self.tired = bool
-    if self.tired then
+    if self:isTired() then
         self.comment = "(Tired)"
         if Game:getConfig("tiredMessages") and not old_tired and not hide_message then
             -- Enemies can't spawn TIRED messages safely until fully initialised and parented.
             -- To keep this function safe to use in `init()`, we must therefore check `self.parent` exists before trying to spawn the message.
             if self.parent then
-                self:statusMessage("msg", "tired")
+                self:statusMessage("msg", "tired", ColorUtils.mergeColor(COLORS.aqua, COLORS.blue, 0.3))
                 Assets.playSound("spellcast", 0.5, 0.9)
             end
         end
+        self:onTired()
     else
         self.comment = ""
         if Game:getConfig("awakeMessages") and old_tired and not hide_message then
-            if self.parent then self:statusMessage("msg", "awake") end
+            if self.parent then self:statusMessage("msg", "awake", ColorUtils.mergeColor(COLORS.aqua, COLORS.blue, 0.3)) end
         end
+        self:onAwake()
     end
 end
 
@@ -429,7 +431,7 @@ function EnemyBattler:getSpareText(battler, success)
     else
         ---@type string|string[]
         local text = "* " .. battler.chara:getName() .. " spared " .. self.name .. "!\n* But its name wasn't [color:yellow]YELLOW[color:reset]..."
-        if self.tired then
+        if self:isTired() then
             local found_spell = nil
             for _, party in ipairs(Game.battle.party) do
                 for _, spell in ipairs(party.chara:getSpells()) do
@@ -451,10 +453,22 @@ function EnemyBattler:getSpareText(battler, success)
     end
 end
 
---- *(Override)*
+--- *(Override)* Checks if the enemy can be spared
 ---@return boolean spareable
 function EnemyBattler:canSpare()
     return self.mercy >= 100
+end
+
+--- *(Override)* Checks if the enemy is tired
+---@return boolean is_tired
+function EnemyBattler:isTired()
+    return self.tired
+end
+
+--- *(Override)* Checks if the enemy has low health
+---@return boolean low_health
+function EnemyBattler:hasLowHealth()
+    return self.health <= (self.max_health * self.low_health_percentage)
 end
 
 --- *(Override)* Called when the enemy is spared
@@ -467,6 +481,12 @@ end
 function EnemyBattler:onSpareable()
     self:setAnimation("spared")
 end
+
+--- *(Override)* Called when the enemy becomes tired
+function EnemyBattler:onTired() end
+
+--- *(Override)* Called when the enemy stops being tired
+function EnemyBattler:onAwake() end
 
 --- Adds (or removes) mercy from this enemy
 ---@param amount number The amount of mercy being added (or removed, if set to negative)
@@ -501,7 +521,7 @@ function EnemyBattler:addMercy(amount)
                 src:setPitch(pitch)
             end
 
-            self:statusMessage("mercy", amount)
+            self:statusMessage("mercy", amount, amount == 100 and COLORS.lime or COLORS.white)
         end
     end
 end
@@ -526,15 +546,15 @@ function EnemyBattler:addTemporaryMercy(amount, play_sound, clamp, kill_conditio
     if Game:getConfig("mercyMessages") then
         if self.temporary_mercy == 0 then
             if not self.temporary_mercy_percent then
-                self.temporary_mercy_percent = self:statusMessage("msg", "miss")
+                self.temporary_mercy_percent = self:statusMessage("msg", "miss", COLORS.white)
                 self.temporary_mercy_percent.kill_condition = kill_condition
                 self.temporary_mercy_percent.kill_others = true
             else
-                self.temporary_mercy_percent:setDisplay("msg", "miss")
+                self.temporary_mercy_percent:setDisplay("msg", "miss", COLORS.white)
             end
         else
             if not self.temporary_mercy_percent then
-                self.temporary_mercy_percent = self:statusMessage("mercy", self.temporary_mercy)
+                self.temporary_mercy_percent = self:statusMessage("mercy", self.temporary_mercy, self.temporary_mercy == 100 and COLORS.lime or COLORS.white)
                 self.temporary_mercy_percent.kill_condition = kill_condition
                 self.temporary_mercy_percent.kill_others = true
 
@@ -551,7 +571,7 @@ function EnemyBattler:addTemporaryMercy(amount, play_sound, clamp, kill_conditio
                     end
                 end
             else
-                self.temporary_mercy_percent:setDisplay("mercy", self.temporary_mercy)
+                self.temporary_mercy_percent:setDisplay("mercy", self.temporary_mercy, self.temporary_mercy == 100 and COLORS.lime or COLORS.white)
             end
         end
     end
@@ -604,7 +624,7 @@ function EnemyBattler:getNameColors()
     if self:canSpare() then
         table.insert(result, { 1, 1, 0 })
     end
-    if self.tired then
+    if self:isTired() then
         local tiredcol = { 0, 0.7, 1 }
         if Game:getConfig("pacifyGlow") then
             local battler = Game.battle.party[Game.battle.current_selecting]
@@ -624,26 +644,50 @@ function EnemyBattler:getNameColors()
     return result
 end
 
+--- Gets the text that should be shown when this enemy can be spared.
+---@return string|string[] text # If a table, you should use [next] to advance the text
+---@return string? portrait # The portrait to show
+---@return PartyBattler|PartyMember|Actor|string? actor # The actor to use for the text settings (ex. voice, portrait settings)
+function EnemyBattler:getSpareableText()
+    return self.spareable_text
+end
+
+--- Gets the text that should be shown when this enemy has low health.
+---@return string|string[] text # If a table, you should use [next] to advance the text
+---@return string? portrait # The portrait to show
+---@return PartyBattler|PartyMember|Actor|string? actor # The actor to use for the text settings (ex. voice, portrait settings)
+function EnemyBattler:getLowHealthText()
+    return self.low_health_text
+end
+
+--- Gets the text that should be shown when this enemy is tired.
+---@return string|string[] text # If a table, you should use [next] to advance the text
+---@return string? portrait # The portrait to show
+---@return PartyBattler|PartyMember|Actor|string? actor # The actor to use for the text settings (ex. voice, portrait settings)
+function EnemyBattler:getTiredText()
+    return self.tired_text
+end
+
 --- Gets the encounter text that should be shown in the battle box if this enemy is chosen for encounter text. Called at the start of each turn.
 ---@return string|string[] text # If a table, you should use [next] to advance the text
 ---@return string? portrait # The portrait to show
 ---@return PartyBattler|PartyMember|Actor|string? actor # The actor to use for the text settings (ex. voice, portrait settings)
 function EnemyBattler:getEncounterText()
-    local has_spareable_text = self.spareable_text and self:canSpare()
+    local has_spareable_text = self:getSpareableText() and self:canSpare()
 
     local priority_spareable_text = Game:getConfig("prioritySpareableText")
     if priority_spareable_text and has_spareable_text then
-        return self.spareable_text
+        return self:getSpareableText()
     end
 
-    if self.low_health_text and self.health <= (self.max_health * self.low_health_percentage) then
-        return self.low_health_text
+    if self:getLowHealthText() and self:hasLowHealth() then
+        return self:getLowHealthText()
 
-    elseif self.tired_text and self.tired then
-        return self.tired_text
+    elseif self:getTiredText() and self:isTired() then
+        return self:getTiredText()
 
     elseif has_spareable_text then
-        return self.spareable_text
+        return self:getSpareableText()
     end
 
     return TableUtils.pick(self.text)
@@ -746,9 +790,20 @@ end
 ---@return string[]|string? text
 function EnemyBattler:onShortAct(battler, name) end
 
---- *(Override)* Called at the start of every new turn in battle
+--- *(Override)* Called at the start of every new battle turn.
+---
+--- This is called when the turn starts, before the party and enemies have taken their turns.
+---
+--- This is NOT the start of this enemy's turn.
+---
+--- Functionally, this ends up being almost the same as [`EnemyBattler:onTurnEnd()`](lua://EnemyBattler.onTurnEnd).
 function EnemyBattler:onTurnStart() end
---- *(Override)* Called at the end of every turn in battle
+
+--- *(Override)* Called at the end of every battle turn.
+---
+--- This is called after the party and enemies have taken their turns, but before the next turn starts.
+---
+--- Functionally, this ends up being almost the same as [`EnemyBattler:onTurnStart()`](lua://EnemyBattler.onTurnStart).
 function EnemyBattler:onTurnEnd() end
 
 --- Retrieves the data of an act on this enemy by its `name`
@@ -874,12 +929,18 @@ function EnemyBattler:onHurt(damage, battler)
     if not self:getActiveSprite():setAnimation("hurt") then
         self:toggleOverlay(false)
     end
-    self:getActiveSprite():shake(9, 0, 0.5, 2 / 30)
+
+    self:applyDamageShake()
 
     if self.health <= (self.max_health * self.tired_percentage) then
         -- If `tired_percentage` is set to 0 (or less?), treat that as an indication to hide the message.
         self:setTired(true, self.tired_percentage <= 0)
     end
+end
+
+--- Responsible for shaking the enemy's sprite when they're hurt. If this isn't desired, override the function and leave it empty.
+function EnemyBattler:applyDamageShake()
+    self:getActiveSprite():shake(9, 0, 1, 2 / 30, true)
 end
 
 --- *(Override)* Called when this enemy finishes hurting \
@@ -910,6 +971,7 @@ end
 ---@param damage?    number
 ---@param battler?   PartyBattler
 function EnemyBattler:onDefeatRun(damage, battler)
+    self:getActiveSprite():stopShake()
     self.hurt_timer = -1
     self.defeated = true
 
@@ -964,9 +1026,9 @@ function EnemyBattler:heal(amount, sparkle_color)
 
     if self.health >= self.max_health then
         self.health = self.max_health
-        self:statusMessage("msg", "max", nil, nil, 8)
+        self:statusMessage("msg", "max", COLORS.lime, nil, 8)
     else
-        self:statusMessage("heal", amount, { 0, 1, 0 }, nil, 8)
+        self:statusMessage("heal", amount, COLORS.lime, nil, 8)
     end
 
     self:healEffect(unpack(sparkle_color or {}))
@@ -1076,11 +1138,9 @@ function EnemyBattler:setActor(actor, use_overlay)
 
     if self.sprite then
         self.sprite:setFacing("left")
-        self.sprite.inherit_color = true
     end
     if self.overlay_sprite then
         self.overlay_sprite:setFacing("left")
-        self.overlay_sprite.inherit_color = true
     end
 end
 

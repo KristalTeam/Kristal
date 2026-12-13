@@ -48,6 +48,7 @@ local self = Assets
 --- Settings for a sound asset, paired with the actual sound data as a .json file.
 ---@class Assets.sound_settings
 ---@field volume number? # Default volume to play the sound at.
+---@field pitch number? # Default pitch to play the sound at.
 
 Assets.saved_data = nil
 
@@ -380,7 +381,7 @@ function Assets.startSound(sound)
         self.sounds[sound]:play()
         return self.sounds[sound]
     else
-        Kristal.Console:warn("Sound not found: \"" .. sound .. "\"")
+        Logging.warnNotify("Sound not found: \"" .. sound .. "\"")
     end
     ---@diagnostic disable-next-line: return-type-mismatch
     return nil
@@ -433,7 +434,7 @@ function Assets.playSound(sound, volume, pitch)
 
         return src
     else
-        Kristal.Console:warn("Sound not found: \"" .. sound .. "\"")
+        Logging.warnNotify("Sound not found: \"" .. sound .. "\"")
     end
     ---@diagnostic disable-next-line: return-type-mismatch
     return nil

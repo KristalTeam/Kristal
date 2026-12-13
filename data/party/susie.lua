@@ -52,48 +52,48 @@ function character:init()
     end
 
     -- Current health (saved to the save file)
-    if Game.chapter == 1 then
+    if Game:getConfig("partyStats") == 1 then
         self.health = 110
-    elseif Game.chapter == 2 then
+    elseif Game:getConfig("partyStats") == 2 then
         self.health = 140
-    elseif Game.chapter == 3 then
+    elseif Game:getConfig("partyStats") == 3 then
         self.health = 190
-    elseif Game.chapter == 4 then
+    elseif Game:getConfig("partyStats") == 4 then
         self.health = 230
-    elseif Game.chapter >= 5 then
+    elseif Game:getConfig("partyStats") >= 5 then
         self.health = 290
     end
 
     -- Base stats (saved to the save file)
-    if Game.chapter == 1 then
+    if Game:getConfig("partyStats") == 1 then
         self.stats = {
             health = 110,
             attack = 14,
             defense = 2,
             magic = 1
         }
-    elseif Game.chapter == 2 then
+    elseif Game:getConfig("partyStats") == 2 then
         self.stats = {
             health = 140,
             attack = 16,
             defense = 2,
             magic = 1
         }
-    elseif Game.chapter == 3 then
+    elseif Game:getConfig("partyStats") == 3 then
         self.stats = {
             health = 190,
             attack = 18,
             defense = 2,
             magic = 2
         }
-    elseif Game.chapter == 4 then
+    elseif Game:getConfig("partyStats") == 4 then
         self.stats = {
             health = 230,
             attack = 22,
             defense = 2,
             magic = 3
         }
-    elseif Game.chapter >= 5 then
+    elseif Game:getConfig("partyStats") >= 5 then
         self.stats = {
             health = 290,
             attack = 22,
@@ -102,27 +102,27 @@ function character:init()
         }
     end
     -- Max stats from level-ups
-    if Game.chapter == 1 then
+    if Game:getConfig("partyStats") == 1 then
         self.max_stats = {
             health = 140
         }
-    elseif Game.chapter == 2 then
+    elseif Game:getConfig("partyStats") == 2 then
         self.max_stats = {
             health = 190
         }
-    elseif Game.chapter == 3 then
+    elseif Game:getConfig("partyStats") == 3 then
         self.max_stats = {
             health = 240,
             attack = 20,
             magic = 4
         }
-    elseif Game.chapter == 4 then
+    elseif Game:getConfig("partyStats") == 4 then
         self.max_stats = {
             health = 290,
             attack = 24,
             magic = 5
         }
-    elseif Game.chapter >= 5 then
+    elseif Game:getConfig("partyStats") >= 5 then
         self.max_stats = {
             health = 340,
             attack = 24,
@@ -147,10 +147,14 @@ function character:init()
         self:setWeapon("autoaxe")
         self:setArmor(1, "amber_card")
         self:setArmor(2, "glowwrist")
-    elseif Game.chapter >= 4 then
+    elseif Game.chapter == 4 then
         self:setWeapon("toxicaxe")
         self:setArmor(1, "gingerguard")
         self:setArmor(2, "glowwrist")
+    elseif Game.chapter >= 5 then
+        self:setWeapon("toxicaxe")
+        self:setArmor(1, "gingerguard")
+        self:setArmor(2, "gingerguard")
     end
 
     -- Default light world equipment item IDs (saves current equipment)
@@ -268,9 +272,15 @@ function character:drawPowerStat(index, x, y, menu)
         Draw.draw(icon, x-26, y+6, 0, 2, 2)
         love.graphics.print("Rudeness", x, y)
         if Game.chapter == 1 then
-            love.graphics.print("99", x+130, y)
-        else
+            local rudeness = 99
+            if self:getFlag("auto_attack", false) then
+                rudeness = rudeness + 1
+            end
+            love.graphics.print(rudeness, x+130, y)
+        elseif Game.chapter == 2 then
             love.graphics.print("89", x+130, y)
+        else
+            love.graphics.print("100", x+130, y)
         end
         return true
     elseif index == 2 then

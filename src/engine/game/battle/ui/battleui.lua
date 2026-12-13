@@ -16,7 +16,7 @@ function BattleUI:init()
     self.encounter_text:setText("")
     self.encounter_text.debug_rect = { -30, -12, SCREEN_WIDTH + 1, 124 }
     Game.battle:addChild(self.encounter_text)
-    self.encounter_text.layer = self.layer + 10
+    self.encounter_text.layer = BATTLE_LAYERS["text"]
 
     self.choice_box = Choicebox(56, 49 + 325, 529, 103, true)
     self.choice_box.active = false
@@ -265,7 +265,7 @@ function BattleUI:drawState()
         local x = 0
         local y = 0
         Draw.setColor(Game.battle.encounter:getSoulColor())
-        Draw.draw(self.heart_sprite, 5 + ((Game.battle.current_menu_x - 1) * 230), 30 + ((Game.battle.current_menu_y - (page * 3)) * 30))
+        Draw.draw(self.heart_sprite, 5 + ((Game.battle.current_menu_x - 1) * 225), 30 + ((Game.battle.current_menu_y - (page * 3)) * 30))
 
         local font = Assets.getFont("main")
         love.graphics.setFont(font)
@@ -351,19 +351,16 @@ function BattleUI:drawState()
         -- Print information about currently selected item
         local current_item = Game.battle.menu_items[Game.battle:getItemIndex()]
         if current_item then
-            local tp_offset, _ = 0, nil --initialize placeholdder variable so it doenst go in global scope
             if current_item.description then
                 Draw.setColor(COLORS.gray)
                 love.graphics.print(current_item.description, 260 + 240, 50)
                 Draw.setColor(1, 1, 1, 1)
-                _, tp_offset = current_item.description:gsub('\n', '\n')
-                tp_offset = tp_offset + 1
             end
 
             if current_item.tp and current_item.tp ~= 0 then
                 Draw.setColor(Game.battle and Game.battle:hasReducedTension() and PALETTE["tension_desc_reduced"] or PALETTE["tension_desc"])
                 love.graphics.print(
-                    math.floor((current_item.tp / Game:getMaxTension()) * 100) .. "% " .. Game:getConfig("tpName"), 260 + 240, 50 + (tp_offset * 32)
+                    math.floor((current_item.tp / Game:getMaxTension()) * 100) .. "% " .. Game:getConfig("tpName"), 260 + 240, 115
                 )
                 Game:setTensionPreview(current_item.tp)
             else
@@ -459,12 +456,12 @@ function BattleUI:drawState()
 
                 local spare_icon = false
                 local tired_icon = false
-                if enemy.tired and enemy:canSpare() then
+                if enemy:isTired() and enemy:canSpare() then
                     Draw.draw(self.sparestar, 80 + font:getWidth(enemy.name) + 20, 60 + y_off)
                     Draw.draw(self.tiredmark, 80 + font:getWidth(enemy.name) + 40, 60 + y_off)
                     spare_icon = true
                     tired_icon = true
-                elseif enemy.tired then
+                elseif enemy:isTired() then
                     Draw.draw(self.tiredmark, 80 + font:getWidth(enemy.name) + 40, 60 + y_off)
                     tired_icon = true
                 elseif enemy.mercy >= 100 then

@@ -135,8 +135,8 @@ function Game:enter(previous_state, save_id, save_name, fade)
 end
 
 --- Register a new event class with the given ID.
----@param id string                    The ID of the event.
----@param constructor fun(data):Event  A constructor function that takes event data and returns an event instance.
+---@param id string The ID of the event.
+---@param constructor fun(data):Object A constructor function that takes event data and returns an object instance.
 function Game:registerEvent(id, constructor)
     self.event_registry:register(id, constructor)
 end
@@ -239,6 +239,13 @@ function Game:registerBuiltInEvents()
             one_way = data.properties.one_way
         })
     end)
+
+    registry:register("coinbowl", function(data)
+        return CoinBowl(data.x, data.y, {
+            value = data.properties.value,
+            accurate_hitbox = data.properties.accurate_hitbox
+        })
+    end)
 end
 
 function Game:leave()
@@ -257,12 +264,15 @@ function Game:setBorder(border, time)
     time = time or 1
     local new_border_id = border
     if type(border) ~= "string" then
+        assert(isClass(border) and border:includes(Border), "Expected Border, got " .. ClassUtils.getType(border))
         new_border_id = border.id
     end
+
     local current_border_id
     if Kristal.getBorder() then
         current_border_id = Kristal.getBorder().id
     end
+
     if time == 0 then
         Kristal.showBorder(0)
     elseif time > 0 and current_border_id ~= new_border_id then
@@ -393,7 +403,6 @@ function Game:save(x, y)
     data.default_equip_slots = self.default_equip_slots
     data.default_storage_slots = self.default_storage_slots
 
-    data.inventory = self.inventory:save()
     data.light_inventory = self.light_inventory:save()
     data.dark_inventory = self.dark_inventory:save()
 
@@ -478,7 +487,7 @@ function Game:load(data, index, fade)
         if ally then
             table.insert(self.party, ally)
         else
-            Kristal.Console:error("Could not load party member \""  .. id .. "\"")
+            Logging.errorNotify("Could not load party member \""  .. id .. "\"")
         end
     end
 
@@ -533,7 +542,7 @@ function Game:load(data, index, fade)
     self.default_storage_slots = data.default_storage_slots or 0
     -- Check if a project is still using the deprecated "enableStorage" config
     if Game:getConfig("enableStorage") ~= nil then
-        Kristal.Console:warn("Using deprecated project option 'enableStorage', switch to 'storageSlots' option instead")
+        Logging.warnNotify("Using deprecated project option 'enableStorage', switch to 'storageSlots' option instead")
         if Game:getConfig("enableStorage") or self.default_storage_slots > 0 then
             self.default_storage_slots = 24
         else
@@ -545,33 +554,63 @@ function Game:load(data, index, fade)
         end
     end
 
-    if self.light then
-        self.inventory = LightInventory()
-    else
-        self.inventory = DarkInventory()
+    self.light_inventory = LightInventory()
+    self.dark_inventory = DarkInventory()
+
+    if self.is_new_file then
+        -- Initialize inventories
+
+        local default_light = Kristal.getModOption("lightInventory")
+        local default_dark = Kristal.getModOption("darkInventory")
+
+        if Kristal.getModOption("inventory") ~= nil then
+            if self.light and default_light == nil then
+                Kristal.markDeprecated(1, "project option inventory", "custom", "replaced", "lightInventory")
+                default_light = Kristal.getModOption("inventory")
+            elseif not self.light and default_dark == nil then
+                Kristal.markDeprecated(1, "project option inventory", "custom", "replaced", "darkInventory")
+                default_dark = Kristal.getModOption("inventory")
+            end
+        end
+
+        default_light = default_light or {}
+        default_dark = default_dark or {}
+
+        -- Default key items to include cell phone in dark inventory
+        if default_dark["key_items"] == nil then
+            default_dark["key_items"] = { "cell_phone" }
+        end
+
+        for storage, items in pairs(default_light) do
+            for i, item in ipairs(items) do
+                self.light_inventory:setItem(storage, i, item)
+            end
+        end
+        for storage, items in pairs(default_dark) do
+            for i, item in ipairs(items) do
+                self.dark_inventory:setItem(storage, i, item)
+            end
+        end
     end
 
-    self.light_inventory = LightInventory()
-    if data.light_inventory then
+    if data.inventory ~= nil and self.light then
+        -- DEPRECATED in 0.11.0: If generic "inventory" data is saved and it is currently light, load it instead
+        self.light_inventory:load(data.inventory)
+    elseif data.light_inventory ~= nil then
         self.light_inventory:load(data.light_inventory)
     end
-    self.dark_inventory = DarkInventory()
-    if data.dark_inventory then
+
+    if data.inventory ~= nil and not self.light then
+        -- DEPRECATED in 0.11.0: If generic "inventory" data is saved and it is currently dark, load it instead
+        self.dark_inventory:load(data.inventory)
+    elseif data.dark_inventory ~= nil then
         self.dark_inventory:load(data.dark_inventory)
     end
 
-    if data.inventory then
-        self.inventory:load(data.inventory)
+    if self.light then
+        self.inventory = self.light_inventory
     else
-        local default_inv = Kristal.getModOption("inventory") or {}
-        if not self.light and not default_inv["key_items"] then
-            default_inv["key_items"] = { "cell_phone" }
-        end
-        for storage, items in pairs(default_inv) do
-            for i, item in ipairs(items) do
-                self.inventory:setItem(storage, i, item)
-            end
-        end
+        self.inventory = self.dark_inventory
     end
 
     local loaded_light = data.light or false

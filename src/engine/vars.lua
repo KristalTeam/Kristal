@@ -23,26 +23,32 @@ TILE_HEIGHT = 40
 FOLLOW_DELAY = 0.4
 
 BATTLE_LAYERS = {
-    ["bottom"]         = -1000,
-    ["background"]     = -750,
-    ["darkener"]       = -500,
-    ["below_battlers"] = -200,
-    ["battlers"]       = -100,
-    ["above_battlers"] = 0, --┰-- 0
-    ["below_ui"]       = 0, --┙
-    ["ui"]             = 100,
-    ["damage_numbers"] = 150,
-    ["above_ui"]       = 200, --┰-- 200
-    ["below_arena"]    = 200, --┙
-    ["arena"]          = 300,
-    ["above_arena"]    = 400, --┰-- 400
-    ["below_soul"]     = 400, --┙
-    ["soul"]           = 500,
-    ["above_soul"]     = 600, --┰-- 600
-    ["below_bullets"]  = 600, --┙
-    ["bullets"]        = 700,
-    ["above_bullets"]  = 800,
-    ["top"]            = 1000
+    ["bottom"]            = -1000,
+    ["background"]        = -750,
+    ["darkener"]          = -500,
+    ["below_battlers"]    = -200,
+    ["battlers"]          = -100,
+    ["above_battlers"]    = 0, --┰-- 0
+    ["below_ui"]          = 0, --┙
+    ["ui"]                = 100,
+    ["damage_numbers"]    = 150,
+    ["above_ui"]          = 200, --┰-- 200
+    ["below_arena"]       = 200, --┙
+    ["arena"]             = 300,
+    ["above_arena"]       = 400, --┰-- 400
+    ["below_soul"]        = 400, --┙
+    ["soul"]              = 500,
+    ["above_soul"]        = 600, --┰-- 600
+    ["below_tension_bar"] = 600, --┙
+    ["tension_bar"]       = 650,
+    ["above_tension_bar"] = 700, --┰-- 700
+    ["below_bullets"]     = 700, --┙
+    ["bullets"]           = 750,
+    ["above_bullets"]     = 800, --┰-- 800
+    ["below_text"]        = 800, --┙
+    ["text"]              = 900,
+    ["above_text"]        = 950,
+    ["top"]               = 1000
 }
 
 WORLD_LAYERS = {
@@ -250,6 +256,7 @@ KRISTAL_EVENT = {
     onBattleMenuSelect = "onBattleMenuSelect", -- overrides default menu select / at: Battle:onKeyPressed(key) / passes: string:state_reason, table:menu_item, bool:can_select / returns: bool
     onBattlePartyCancel = "onBattlePartyCancel", -- overrides default party member selection cancellation / at: Battle:onKeyPressed(key) / passes: string:state_reason, int:current_menu_y / returns: bool
     onBattlePartySelect = "onBattlePartySelect", -- overrides default party member select / at: Battle:onKeyPressed(key) / passes: string:state_reason, int:current_menu_y / returns: bool
+    registerActionButtons = "registerActionButtons", -- called when action buttons are registered / passes: NONE / returns: NONE
 
     --text events--
     isTextStyleAnimated = "isTextStyleAnimated", -- determines if `style` is animated text/ at: Text:isStyleAnimated(style) / passes: string:style, Text:self / returns: bool
@@ -277,6 +284,10 @@ KRISTAL_EVENT = {
     --debug events--
     registerDebugContext = "registerDebugContext", -- new debug ContextMenu created / at: DebugSystem:onMousePressed(x, y, button, istouch, presses), DebugSystem:openObjectContext(object) / passes: ContextMenu:context, Object:selected_object / return: NONE
     registerDebugOptions = "registerDebugOptions", -- DebugSystem is ready to recieve custom debug options / passes: DebugSystem:self / returns: NONE
+
+    --collider events--
+    registerColliderTypes = "registerColliderTypes", -- called when collider types are registered / passes: NONE / returns: NONE
+    registerCollisions = "registerCollisions", -- called when collider collisions are registered / passes: NONE / returns: NONE
 
     --asset registration events-- (sorted by execution order)
     onRegisterActors = "onRegisterActors", -- actor scripts finished registering / in: Registry.initActors() / passes: NONE / returns: NONE

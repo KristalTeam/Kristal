@@ -19,6 +19,7 @@
 ---@field pressed_callback (fun(key:string):boolean?)? # A callback that is called when a key is pressed.
 ---@field text_callback fun(text:string)? # A callback that is called when text is inputted.
 ---@field escape_callback fun()? # A callback that is called when escape is pressed.
+---@field cancelled_callback fun()? # A callback that is called when the input is cancelled.
 ---
 ---@field multiline boolean # Whether this input is multiline.
 ---@field enter_submits boolean # Whether pressing enter submits the input.
@@ -53,6 +54,7 @@ function TextInput.init()
     TextInput.pressed_callback = nil
     TextInput.text_callback = nil
     TextInput.escape_callback = nil
+    TextInput.cancelled_callback = nil
 
     TextInput.setOptions(nil)
     TextInput.reset()
@@ -67,7 +69,7 @@ end
 
 --- Set the system's options.
 ---
---- This does not reset the system, and should be used alongside {@link TextInput.reset}, or anything which calls it.
+--- This does not reset the system, and should be used alongside [`TextInput.reset`](lua://TextInput.reset), or anything which calls it.
 ---@param options TextInput.inputOptions? # The new options to use. If nil, the default options are used.
 function TextInput.setOptions(options)
     options = options or {} --[[@as TextInput.inputOptions]]
@@ -87,6 +89,10 @@ end
 ---@param tbl string[]
 ---@param options TextInput.inputOptions?
 function TextInput.attachInput(tbl, options)
+    if TextInput.active and TextInput.cancelled_callback ~= nil then
+        TextInput.cancelled_callback()
+    end
+
     Kristal.showCursor()
     TextInput.active = true
     love.keyboard.setTextInput(true)
@@ -102,6 +108,7 @@ function TextInput.attachInput(tbl, options)
     TextInput.pressed_callback = nil
     TextInput.text_callback = nil
     TextInput.escape_callback = nil
+    TextInput.cancelled_callback = nil
 end
 
 ---@param tbl string[]
@@ -158,7 +165,7 @@ function TextInput.submit()
     if TextInput.submit_callback then
         TextInput.submit_callback()
     else
-        Kristal.Console:warn("No submit callback set!")
+        Logging.warn("No submit callback set!")
     end
     if TextInput.clear_after_submit then
         TextInput.clear()

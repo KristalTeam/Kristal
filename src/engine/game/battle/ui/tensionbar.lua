@@ -15,15 +15,11 @@ local TensionBar, super = Class(Object)
 --[[
     Some quick notes about the tension bar:
 
-    "apparent" and "current" are still off of 250.
-    This is because of how Deltarune draws the tensionbar,
-    theres no way I would be able to keep accuracy if I didn't do it.
+    Certain variables are stored as 250, since DELTARUNE does that.
 
-    Max tension is now 100 by default.
-    Setting it to 1000 will make Heal Prayer cost 3.2% TP (displayed as 3% in the menu.)
-    Setting it to 1 will make Heal Prayer cost 3200% TP.
+    Max tension is 100 in Kristal, 250 in DELTARUNE.
 
-    Tension is no longer stored in the tensionbar, it is now stored in Game.
+    To convert DELTARUNE tension to Kristal tension, divide by 2.5.
 ]]
 
 function TensionBar:init(x, y, dont_animate)
@@ -34,7 +30,7 @@ function TensionBar:init(x, y, dont_animate)
 
     super.init(self, x or -25, y or 40)
 
-    self.layer = BATTLE_LAYERS["ui"] - 1
+    self.layer = BATTLE_LAYERS["tension_bar"]
 
     if Game:getConfig("oldTensionBar") then
         self.tp_bar_fill = Assets.getTexture("ui/battle/tp_bar_fill_old")
@@ -233,13 +229,32 @@ function TensionBar:drawText()
     Draw.setColor(1, 1, 1, 1)
     Draw.draw(self.tp_text, -30, 30)
 
-    local tamt = math.floor(self:getPercentageFor250(self.apparent) * 100)
+    -- TODO: Game.chapter usage!
+    local fixed_display = Game.chapter >= 5
+
+    local tamt = 0
+
+    if fixed_display then
+        tamt = math.floor((self:getPercentageFor250(self.apparent) * 100) + 0.00001)
+    else
+        tamt = math.floor(self:getPercentageFor250(self.apparent) * 100)
+    end
+
+    if tamt < 0 then
+        tamt = 0
+    end
+
     self.maxed = false
     love.graphics.setFont(self.font)
     if (tamt < 100) then
-        love.graphics.print(tostring(math.floor(self:getPercentageFor250(self.apparent) * 100)), -30, 70)
+        if fixed_display then
+            love.graphics.print(tostring(tamt), -30, 70)
+        else
+            love.graphics.print(tostring(math.floor(self:getPercentageFor250(self.apparent) * 100)), -30, 70)
+        end
         love.graphics.print("%", -25, 95)
     end
+
     if (tamt >= 100) then
         self.maxed = true
 

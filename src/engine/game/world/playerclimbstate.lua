@@ -219,7 +219,7 @@ function PlayerClimbState:getOverlappingObjects(object, x, y)
     Object.startCache()
     for _, obj in ipairs(Game.stage:getObjects(object)) do
         if obj.parent == Game.world then
-            if obj:collidesWith(self.player) then
+            if obj:meetsObject(self.player) then
                 table.insert(objects, obj)
             end
         end
@@ -254,7 +254,7 @@ function PlayerClimbState:isOverlappingObject(object, x, y)
     Object.startCache()
     for _, obj in ipairs(Game.stage:getObjects(object)) do
         if obj.parent == Game.world then
-            if obj:collidesWith(self.player) then
+            if obj:meetsObject(self.player) then
                 found_obj = obj
                 break
             end
@@ -290,7 +290,7 @@ function PlayerClimbState:isOverlappingClimbable(object, x, y)
     Object.startCache()
     for _, obj in ipairs(Game.stage:getObjects(object)) do
         if obj.parent == Game.world then
-            if obj:isClimbable() and obj:collidesWith(self.player) then
+            if obj:isClimbable() and obj:meetsObject(self.player) then
                 found_obj = obj
                 break
             end
@@ -507,16 +507,18 @@ function PlayerClimbState:chargeClimbCharge()
     self.charge_timer = self.charge_timer + DTMULT
     self.charge_afterimage_timer = self.charge_afterimage_timer + DTMULT
 
+    local pitch = nil
+
     if self.charge_timer >= self.charge_time_1 then
         self.player.sprite:setFrame(2)
-        self.charge_sound:setPitch(0.5)
+        pitch = 0.5
         self.charge_amount = 2
         self.player:setColor(ColorUtils.mergeColor(COLORS.white, COLORS.teal, 0.2 + (math.floor(math.sin(self.charge_timer / 2)) * 0.2)))
     end
 
     if self.charge_timer >= self.charge_time_2 then
         self.player.sprite:setFrame(3)
-        self.charge_sound:setPitch(0.7)
+        pitch = 0.7
         self.charge_amount = 3
         self.player:setColor(ColorUtils.mergeColor(COLORS.white, COLORS.teal, 0.4 + (math.floor(math.sin(self.charge_timer)) * 0.4)))
 
@@ -533,6 +535,10 @@ function PlayerClimbState:chargeClimbCharge()
             afterimage.graphics.grow_y = 0.2 / scale_y
             self.player.parent:addChild(afterimage)
         end
+    end
+
+    if pitch ~= nil then
+        self.charge_sound:setPitch(pitch)
     end
 
     if self.charge_afterimage_timer >= 8 then
@@ -593,7 +599,7 @@ function PlayerClimbState:checkClimbBullets()
     if Game.world.soul ~= nil and Game.inv_frames <= 0 and self.player:isMovementEnabled() then
         Object.startCache()
         for _, bullet in ipairs(Game.stage:getObjects(WorldBullet)) do
-            if bullet:collidesWith(self.hurtbox) then
+            if bullet:meetsCollider(self.hurtbox) then
                 if bullet:includes(ClimbEnemy) then
                     ---@cast bullet ClimbEnemy
                     if bullet:isActive() and not self.player:isClimbJumping() then
@@ -621,7 +627,7 @@ function PlayerClimbState:checkClimbCollisions()
 
         Object.startCache()
         for _, obj in ipairs(Game.world.children) do
-            if obj:collidesWith(self.player) then
+            if obj:meetsObject(self.player) then
                 if obj:includes(ClimbEnemy) then
                     ---@cast obj ClimbEnemy
                     if obj:isActive() and self.player:isClimbJumping() then
@@ -692,7 +698,7 @@ end
 function PlayerClimbState:checkClimbLandings()
     Object.startCache()
     for _, obj in ipairs(Game.world.children) do
-        if obj:includes(ClimbLanding) and self.player:collidesWith(obj) then
+        if obj:includes(ClimbLanding) and self.player:meetsObject(obj) then
             self:queueExit({ landing = true, obj = obj })
             break
         end
@@ -940,7 +946,7 @@ function PlayerClimbState:checkClimbAreaExists()
 end
 
 --- *(Called internally)* Handles "neutral" movement.
---- 
+---
 --- This function is responsible for:
 --- - Updating the "last climb position"
 --- - Updating the "last safe climb position"

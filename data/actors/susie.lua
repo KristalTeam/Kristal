@@ -156,7 +156,7 @@ function actor:init(style)
         ["battle/item"] = {-22, -1},
         ["battle/itemready"] = {-22, -1},
         ["battle/defend"] = {-20, -23},
-        ["battle/swooned"] = {0, 0},
+        ["battle/swooned"] = {-3, -1},
 
         ["battle/defeat"] = {-22, -1},
         ["battle/hurt"] = {-22, -1},
@@ -222,6 +222,12 @@ function actor:init(style)
         ["diagonal_kick_right"] = {-5, -1},
         ["diagonal_kick_left"] = {-3, -1},
     }
+
+    -- The x and y offsets of the "target" sprite
+    self.target_offset = { -3, -1 }
+
+    -- The x and y offsets of the ReviveSong spotlight
+    self.spotlight_offset = { 0, -7 }
 end
 
 return actor

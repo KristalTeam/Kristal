@@ -1,10 +1,12 @@
 --- The sound class. This is a transparent wrapper over Love2D's `Source`.
----@class Sound
+---@class Sound : Class
 ---
 ---@field private data love.SoundData
 ---@field private settings Assets.sound_settings
 ---@field private volume number
+---@field private pitch number
 ---@field private set_volume number
+---@field private set_pitch number
 ---
 ---@overload fun(source: love.SoundData, settings: Assets.sound_settings): Sound
 local Sound = Class()
@@ -17,6 +19,7 @@ function Sound:init(data, settings)
     self.data = data
 
     self.volume = self.settings.volume or 1
+    self.pitch = self.settings.pitch or 1
     self.set_volume = 1
 
     self.last_volume = 0 / 0 -- NaN
@@ -38,6 +41,7 @@ function Sound:internal_updateSource()
     local old_source = self.source
 
     self.last_volume = calculated_volume
+
     if calculated_volume > 1 then
         -- Amplify it...
         local use_data = self.data:clone() --[[@as love.SoundData]]
@@ -92,6 +96,7 @@ end
 function Sound:clone()
     local sound = Sound(self.data, self.settings)
     sound.set_volume = self.set_volume
+    sound.set_pitch = self.set_pitch
 
     sound:internal_updateSource()
     return sound
@@ -310,12 +315,6 @@ function Sound:setLooping(loop)
     self.source:setLooping(loop)
 end
 
---- Sets the pitch of the Sound.
----@param pitch number # Calculated with regard to 1 being the base pitch. Each reduction by 50 percent equals a pitch shift of -12 semitones (one octave reduction). Each doubling equals a pitch shift of 12 semitones (one octave increase). Zero is not a legal value.
-function Sound:setPitch(pitch)
-    self.source:setPitch(pitch)
-end
-
 --- Sets the position of the Sound. Please note that this only works for mono (i.e. non-stereo) sound files!
 ---@param x number # The X position of the Sound.
 ---@param y number # The Y position of the Sound.
@@ -355,6 +354,13 @@ end
 function Sound:setVolume(volume)
     self.set_volume = volume
     self:internal_updateSource()
+end
+
+--- Sets the current pitch of the Sound.
+---@param pitch number # Calculated with regard to 1 being the base pitch. Each reduction by 50 percent equals a pitch shift of -12 semitones (one octave reduction). Each doubling equals a pitch shift of 12 semitones (one octave increase). Zero is not a legal value.
+function Sound:setPitch(pitch)
+    self.set_pitch = pitch
+    self.source:setPitch(self.set_pitch * self.pitch)
 end
 
 --- Sets the volume limits of the source. The limits have to be numbers from 0 to 1.

@@ -137,7 +137,7 @@ function DebugSystem:onMousePressed(x, y, button, istouch, presses)
     if button == 3 then
         if self:selectionOpen() then
             self:closeSelection()
-        else
+        elseif Kristal.isDevMode() then
             self:openSelection()
         end
         return
@@ -1135,6 +1135,18 @@ function DebugSystem:registerDefaults()
 
     self:registerOption(
         "main",
+        "Logger Popups",
+        function()
+            return string.format("Whether or not the logger's pop-ups are only warnings or not. (%s)", Kristal.Config["loggerOnlyWarns"] and "Warnings Only" or "All")
+        end,
+        function()
+            Kristal.Config["loggerOnlyWarns"] = not Kristal.Config["loggerOnlyWarns"]
+            Kristal.saveConfig()
+        end
+    )
+
+    self:registerOption(
+        "main",
         "Hotswap",
         "Swap out code from the files. Might be unstable.",
         function()
@@ -1149,7 +1161,7 @@ function DebugSystem:registerDefaults()
         local hard_reset = Kristal.getModOption("hardReset")
         if hard_reset then
             self:registerOption(
-                "main", "Reload", "Reload the mod.",
+                "main", "Reload", "Reload the project.",
                 function()
                     love.event.quit("restart")
                 end,
@@ -1159,7 +1171,7 @@ function DebugSystem:registerDefaults()
             self:registerOption(
                 "main",
                 "Reload (tempsave)",
-                "Reload the mod, creating a temporary save.",
+                "Reload the project, creating a temporary save.",
                 function()
                     if Kristal.getModOption("hardReset") then
                         love.event.quit("restart")
@@ -1174,7 +1186,7 @@ function DebugSystem:registerDefaults()
                 self:registerOption(
                     "main",
                     "Reload (from save)",
-                    "Reload the mod from your current save.",
+                    "Reload the project from your current save.",
                     function()
                         Kristal.quickReload("save")
                     end,
@@ -1229,12 +1241,14 @@ function DebugSystem:registerDefaults()
                 function(text)
                     local money = tonumber(text)
                     if money then
-                        if Game:isLight() then
-                            Game.lw_money = Game.lw_money + money
-                        else
-                            Game.money = Game.money + money
+                        if not MathUtils.isNaN(money) and not (money == math.huge) then
+                            if Game:isLight() then
+                                Game.lw_money = Game.lw_money + money
+                            else
+                                Game.money = Game.money + money
+                            end
+                            Assets.stopAndPlaySound("bell_bounce_short")
                         end
-                        Assets.stopAndPlaySound("bell_bounce_short")
                     end
                 end
             )
@@ -1370,6 +1384,17 @@ function DebugSystem:registerDefaults()
         end
     )
 
+    self:registerOption(
+        "main",
+        "Kill Party",
+        "Applies fatal damage to all party members.",
+        function()
+            Game.world:hurtParty(math.huge)
+            self:closeMenu()
+        end,
+        in_overworld
+    )
+
     -- Battle specific
     self:registerOption(
         "main",
@@ -1387,6 +1412,17 @@ function DebugSystem:registerDefaults()
         "Start multiple waves at once.",
         function()
             self:enterMenu("wave_select_multiple", 0)
+        end,
+        in_battle
+    )
+
+    self:registerOption(
+        "main",
+        "Kill Party",
+        "Applies fatal damage to all party members.",
+        function()
+            Game.battle:hurt(math.huge, true, "ALL")
+            self:closeMenu()
         end,
         in_battle
     )
@@ -2063,10 +2099,13 @@ function DebugSystem:draw()
 
         Draw.setColor(1, 1, 1, 1)
 
+        local texture_found = {}
         local textures = {}
+
         for _, id in pairs(Assets.texture_ids) do
-            if StringUtils.startsWith(id, "face/") then
+            if StringUtils.startsWith(id, "face/") and not texture_found[id] then
                 table.insert(textures, id:sub(6))
+                texture_found[id] = true
             end
         end
 

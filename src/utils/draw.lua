@@ -110,7 +110,7 @@ end
 function Draw.setCanvas(canvas, options)
     options = options or {}
     if canvas then
-        if options["stencil"] == false then
+        if options["stencil"] == false or type(canvas) == "table" then
             love.graphics.setCanvas(canvas)
         else
             love.graphics.setCanvas { canvas, stencil = true }
@@ -419,6 +419,37 @@ function Draw.printShadow(text, x, y, offset, align, limit)
     love.graphics.printf(text, x, y, limit or width, align or "left")
 end
 
+---
+--- Draws text with a black drop shadow behind it, scaled.
+---
+---@param text string|table     # A text string, or table of color-formatted text.
+---@param x? number             # The position on the x-axis.
+---@param y? number             # The position on the y-axis.
+---@param x_scale? number       # The scale of the text on the x-axis.
+---@param y_scale? number       # The scale of the text on the y-axis. Defaults to x_scale.
+---@param offset? number        # The offset of the drop shadow. (Defaults to 2)
+---@param align? love.AlignMode # The alignment.
+---@param limit? number         # Wrap the line after this many horizontal pixels.
+---
+function Draw.printShadowScaled(text, x, y, x_scale, y_scale, offset, align, limit)
+    x, y = x or 0, y or 0
+    offset = offset or 2
+
+    local r, g, b, a = love.graphics.getColor()
+
+    local width = love.graphics.getFont():getWidth(Utils.getCombinedText(text))
+
+    width = width * (x_scale or 1)
+
+    -- Draw the shadow, offset by a given amount of pixels to the bottom right
+    love.graphics.setColor(0, 0, 0, 1)
+    love.graphics.printf(text, x + offset, y + offset, limit or width, align or "left", 0, x_scale or 1, y_scale or x_scale or 1)
+
+    -- Draw the main text
+    love.graphics.setColor(r, g, b, a)
+    love.graphics.printf(text, x, y, limit or width, align or "left", 0, x_scale or 1, y_scale or x_scale or 1)
+end
+
 --- Modes: `none`
 --- - `none`: Creates a canvas based on object size and draws the object at 0,0 (not transformed)
 ---
@@ -516,6 +547,42 @@ function Draw.drawMenuRectangle(x, y, width, height)
     love.graphics.rectangle("line", x - 1, y - 1, width + 3, height + 3)
     love.graphics.rectangle("line", x - 2, y - 2, width + 5, height + 5)
     love.graphics.rectangle("line", x - 3, y - 3, width + 7, height + 7)
+end
+
+--- A helper function to draw a line with an arrow at the end.
+---
+--- This is a reimplementation of GameMaker's `draw_arrow` function.
+--- This is mostly intended for debugging; if you need something more customizable or complex, consider drawing an arrow yourself, or using a sprite.
+---
+---@param x1 number # The starting x position of the line.
+---@param y1 number # The starting y position of the line.
+---@param x2 number # The ending x position of the line.
+---@param y2 number # The ending y position of the line.
+---@param size number # The length of the arrow's head, in pixels.
+function Draw.drawArrow(x1, y1, x2, y2, size)
+    local dir_x = x2 - x1
+    local dir_y = y2 - y1
+
+	local distance = math.sqrt((dir_x * dir_x) + (dir_y * dir_y))
+
+	if distance == 0 then
+        return
+    end
+
+    -- Arrowhead should not be longer than the line itself
+    size = math.min(size, distance)
+
+    local xx = size * dir_x / distance
+    local yy = size * dir_y / distance
+
+    love.graphics.line(x1, y1, x2, y2)
+
+    love.graphics.polygon(
+        "fill",
+        x2 - xx - yy / 3, y2 - yy + xx / 3,
+        x2, y2,
+        x2 - xx + yy / 3, y2 - yy - xx / 3
+    )
 end
 
 return Draw

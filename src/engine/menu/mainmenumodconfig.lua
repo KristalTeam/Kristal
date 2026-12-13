@@ -42,7 +42,7 @@ function MainMenuModConfig:onEnter(old_state)
     self.scroll_target_y = 0
     self.scroll_y = 0
 
-    self.menu.heart_target_x = 64 - 19
+    self.menu.heart_target_x = 45
     self.menu.heart_target_y = 128 + 19
 end
 
@@ -87,7 +87,7 @@ function MainMenuModConfig:onKeyPressed(key, is_repeat)
                 Assets.stopAndPlaySound("ui_select")
                 return
             else
-                self.menu.heart_target_x = self.menu.heart_target_x + 45 + 167 + 140
+                self.menu.heart_target_x = 416
                 self.editing = true
                 Assets.stopAndPlaySound("ui_select")
             end
@@ -146,7 +146,9 @@ function MainMenuModConfig:draw()
 
         local x = menu_x + x_off
         local y = menu_y + y_off
-        Draw.printShadow(config_option.name, x, y, 2, "left", 640)
+
+        local str, scale = StringUtils.squishAndTrunc(config_option.name, menu_font, 320)
+        Draw.printShadowScaled(str, x, y, scale, 1, 2, "left", 640)
 
         local option = config_option.options[config_option.selected]
         local option_text = option
@@ -183,7 +185,7 @@ function MainMenuModConfig:draw()
     if option then
         text = option.description
     else
-        text = "Return to the mod creation menu"
+        text = "Return to the project creation menu"
     end
     Draw.setColor(COLORS.silver)
 
@@ -212,6 +214,7 @@ function MainMenuModConfig:registerOptions()
     self:registerOption("growStrongerChara", "Grow Stronger Character", "The character who grows stronger if they're in the party", "selection", { nil, false, "kris", "ralsei", "susie", "noelle" }) -- unhardcode
     self:registerOption("susieStyle", "Susie Style", "What sprite set Susie should use", "selection", { nil, 1, 2 })
     self:registerOption("ralseiStyle", "Ralsei Style", "What sprite set Ralsei should use", "selection", { nil, 1, 2 })
+    self:registerOption("partyStats", "Party Stats", "Which chapter to base party member's stats off of", "selection", { nil, 1, 2, 3, 4, 5 })
     self:registerOption("oldTensionBar", "Old Tension Bar", "Whether the Tension Bar uses blocky corners or not.", "selection", { nil, true, false })
     self:registerOption("oldUIPositions", "Old UI Positions", "Whether to use Chapter 1 positions of UI elements or not.", "selection", { nil, true, false })
     self:registerOption("oldGameOver", "Old Game Over", "Whether to use Chapter 1 game over or not.", "selection", { nil, true, false })

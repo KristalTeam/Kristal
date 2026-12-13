@@ -45,7 +45,7 @@ function MainMenuTitle:onEnter(old_state)
             { "modfolder", "Open folder" },
             { "options", "Options" },
             { "credits", "Credits" },
-            { "wiki", "Open wiki" },
+            { "about", "About" },
             { "quit", "Quit" },
         }
     end
@@ -80,7 +80,7 @@ function MainMenuTitle:onKeyPressed(key, is_repeat)
                     self.menu:setState("FILESELECT")
                 elseif (mod["useSaves"] == false) or (mod["useSaves"] == nil and not self.has_target_saves) then
                     if not Kristal.loadMod(TARGET_MOD, 1) then
-                        error("Failed to load mod: " .. TARGET_MOD)
+                        error("Failed to load project: " .. TARGET_MOD)
                     end
                 end
             end
@@ -99,8 +99,9 @@ function MainMenuTitle:onKeyPressed(key, is_repeat)
         elseif option == "credits" then
             self.menu:setState("CREDITS")
 
-        elseif option == "wiki" then
-            love.system.openURL("https://kristal.cc/wiki")
+        elseif option == "about" then
+            Input.clear("confirm") -- TODO: remove this once onKeyPressed is removed from other states
+            self.menu:setState("ABOUT")
 
         elseif option == "quit" then
             love.event.quit()
