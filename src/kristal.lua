@@ -627,8 +627,7 @@ function Kristal.onKeyPressed(key, is_repeat)
         end
 
         if key == "f4" or (key == "return" and Input.alt()) then
-            Kristal.Config["fullscreen"] = not Kristal.Config["fullscreen"]
-            love.window.setFullscreen(Kristal.Config["fullscreen"])
+            Kristal.toggleFullscreen()
         elseif key == "f9" and Input.shift() then
             love.filesystem.createDirectory("screenshots")
             -- FIXME: the game might freeze when using love.system.openURL to open a file directory
@@ -1684,6 +1683,49 @@ function Kristal.resetWindow()
             end
         end
     end
+end
+
+function Kristal.isFullscreen()
+    if Kristal.isForcedFullscreen() then
+        return true
+    end
+
+    return Kristal.Config["fullscreen"]
+end
+
+function Kristal.setFullscreen(toggled)
+    if Kristal.isForcedFullscreen() then
+        return
+    end
+
+    if Kristal.isFullscreen() == toggled then
+        return
+    end
+
+    Kristal.Config["fullscreen"] = toggled
+
+    local window_scale = Kristal.getWindowScale()
+    local window_width = SCREEN_WIDTH * window_scale
+    local window_height = SCREEN_HEIGHT * window_scale
+
+    if Kristal.bordersEnabled() then
+        local border_width, border_height = Kristal.getRelativeBorderSize()
+        window_width = window_width + border_width
+        window_height = window_height + border_height
+    end
+
+    love.window.updateMode(
+        love.window.fromPixels(window_width),
+        love.window.fromPixels(window_height),
+        {
+            fullscreen = toggled
+        }
+    )
+end
+
+function Kristal.toggleFullscreen()
+    Kristal.setFullscreen(not Kristal.isFullscreen())
+    return Kristal.isFullscreen()
 end
 
 ---@return boolean forced Whether the game is forced to be in fullscreen mode (on mobile platforms and consoles).

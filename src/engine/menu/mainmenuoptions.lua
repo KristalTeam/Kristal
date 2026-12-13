@@ -583,8 +583,10 @@ function MainMenuOptions:initializeOptions()
     ---------------------
 
     if not Kristal.isForcedFullscreen() then
-        self:registerConfigOption({ "general", "graphics" }, "Fullscreen", "fullscreen", function(toggled)
-            love.window.setFullscreen(toggled)
+        self:registerOption({ "general", "graphics" }, "Fullscreen", function()
+            return Kristal.isFullscreen() and "ON" or "OFF"
+        end, function()
+            Kristal.toggleFullscreen()
         end)
 
         self:registerOption(
@@ -604,11 +606,7 @@ function MainMenuOptions:initializeOptions()
                 local old_scale = Kristal.getWindowScale()
                 Kristal.Config["autoWindowScale"] = not Kristal.Config["autoWindowScale"]
                 if old_scale ~= Kristal.getWindowScale() then
-                    if Kristal.Config["fullscreen"] then
-                        love.window.setFullscreen(false)
-                        Kristal.Config["fullscreen"] = false
-                    end
-                    Kristal.resetWindow()
+                    Kristal.setFullscreen(false)
                 end
                 Kristal.saveConfig()
             end
