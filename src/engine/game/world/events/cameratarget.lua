@@ -1,5 +1,7 @@
---- A region in the Overworld that causes the camera to target a specific position while the player is inside. \
---- `CameraTarget` is an [`Event`](lua://Event.init) - naming an object `cameratarget` on an `objects` layer in a map creates this object. \
+--- A region in the Overworld that causes the camera to target a specific position while the player is inside.
+---
+--- `CameraTarget` is an [`Event`](lua://Event.init) - naming an object `cameratarget` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---
 ---@class CameraTarget : Event
@@ -45,7 +47,8 @@ function CameraTarget:init(x, y, shape, properties)
     self.entered = false
 end
 
---- Gets the target position of the camera whilst inside this region. \
+--- Gets the target position of the camera whilst inside this region.
+---
 --- Priority is Marker > target position properties > center of object
 ---@return number x
 ---@return number y

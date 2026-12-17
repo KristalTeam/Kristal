@@ -1,8 +1,11 @@
 ---@class Utils
 ---
---- A collection of various utility functions. \
---- This has been deprecated in favor of more specific utility modules. \
---- Not everything has been moved, so you may still use this module for now. \
+--- A collection of various utility functions.
+---
+--- This has been deprecated in favor of more specific utility modules.
+---
+--- Not everything has been moved, so you may still use this module for now.
+---
 --- Before using this module, check if there is a method in a more specific utility module that does what you need.
 ---
 local Utils = {}
@@ -103,7 +106,8 @@ function Utils.clear(tbl)
 end
 
 ---
---- Returns the name of a given class, using the name of the global variable for the class. \
+--- Returns the name of a given class, using the name of the global variable for the class.
+---
 --- If it cannot find a global variable associated with the class, it will instead return the name of the class it extends, along with the class's ID.
 ---
 ---@param class table           # The class instance to check.
@@ -127,7 +131,8 @@ function Utils.dump(o)
 end
 
 ---
---- Returns every numerically indexed value of a table. \
+--- Returns every numerically indexed value of a table.
+---
 --- This fixes the issue with `unpack()` not returning `nil` values.
 ---
 ---@generic T
@@ -140,8 +145,10 @@ function Utils.unpack(t)
 end
 
 ---
---- Splits a string into a new table of strings using a single character as a separator. \
---- More optimized than `Utils.split()`, at the cost of lacking features. \
+--- Splits a string into a new table of strings using a single character as a separator.
+---
+--- More optimized than `Utils.split()`, at the cost of lacking features.
+---
 --- **Note**: This function uses `gmatch`, so special characters must be escaped with a `%`.
 ---
 ---@param input string     # The string to separate.
@@ -154,7 +161,8 @@ function Utils.splitFast(input, separator)
 end
 
 ---
---- Splits a string into a new table of strings using a substring as a separator. \
+--- Splits a string into a new table of strings using a substring as a separator.
+---
 --- Less optimized than `Utils.splitFast()`, but allows separating with multiple characters, and is more likely to work for *any* string.
 ---
 ---@param input string          # The string to separate.
@@ -168,8 +176,10 @@ function Utils.split(input, separator, remove_empty)
 end
 
 ---
---- Replaces a function within a class with a new function. \
---- Also allows calling the original function, allowing you to add code to the beginning or end of existing functions. \
+--- Replaces a function within a class with a new function.
+---
+--- Also allows calling the original function, allowing you to add code to the beginning or end of existing functions.
+---
 --- `Utils.hook()` should always be called in `Mod:init()`. An example of how to hook a function is as follows:
 --- ```lua
 --- -- this code will hook 'Object:setPosition(x, y)', and will be run whenever that function is called
@@ -207,7 +217,8 @@ function Utils.hookScript(include)
 end
 
 ---
---- Returns a function that calls a new function, giving it an older function as an argument. \
+--- Returns a function that calls a new function, giving it an older function as an argument.
+---
 --- Essentially, it's a version of `Utils.hook()` that works with local functions.
 ---
 ---@generic T : function
@@ -449,7 +460,8 @@ function Utils.containsValue(tbl, val)
 end
 
 ---
---- Rotates the values of a 2-dimensional array. \
+--- Rotates the values of a 2-dimensional array.
+---
 --- As an example, the following table:
 --- ```lua
 --- {
@@ -493,7 +505,8 @@ function Utils.rotateTable(tbl, ccw)
 end
 
 ---
---- Flips the values of a 2-dimensional array, such that its columns become its rows, and vice versa. \
+--- Flips the values of a 2-dimensional array, such that its columns become its rows, and vice versa.
+---
 --- As an example, the following table:
 --- ```lua
 --- {
@@ -637,7 +650,8 @@ function Utils.sign(num)
 end
 
 ---
---- Moves the specified value towards a target value by a specified amount, without exceeding the target. \
+--- Moves the specified value towards a target value by a specified amount, without exceeding the target.
+---
 --- If the target is less than the value, then the amount will be subtracted from the value instead to approach it.
 ---
 ---@param val number     # The initial value.
@@ -651,7 +665,8 @@ function Utils.approach(val, target, amount)
 end
 
 ---
---- Moves the specified angle towards a target angle by a specified amount, properly accounting for wrapping around. \
+--- Moves the specified angle towards a target angle by a specified amount, properly accounting for wrapping around.
+---
 --- Will always approach in the direction with the shorter distance.
 ---
 ---@param val number     # The initial angle.
@@ -665,7 +680,8 @@ function Utils.approachAngle(val, target, amount)
 end
 
 ---
---- Returns a value between two numbers, determined by a percentage from 0 to 1. \
+--- Returns a value between two numbers, determined by a percentage from 0 to 1.
+---
 --- If given a table, it will lerp between each value in the table.
 ---
 ---@generic T : number|table
@@ -993,10 +1009,14 @@ function Utils.unpackColor(color)
 end
 
 ---
---- Returns a randomly generated decimal value. \
---- If no arguments are provided, the value is between 0 and 1. \
---- If `a` is provided, the value is between 0 and `a`. \
---- If `a` and `b` are provided, the value is between `a` and `b`. \
+--- Returns a randomly generated decimal value.
+---
+--- If no arguments are provided, the value is between 0 and 1.
+---
+--- If `a` is provided, the value is between 0 and `a`.
+---
+--- If `a` and `b` are provided, the value is between `a` and `b`.
+---
 --- If `c` is provided, the value is between `a` and `b`, rounded to the nearest multiple of `c`.
 ---
 ---@param a? number   # The first argument.
@@ -1292,7 +1312,8 @@ function Utils.contains(str, filter)
 end
 
 ---
---- Returns whether a string starts with the specified substring, or a table starts with the specified series of values. \
+--- Returns whether a string starts with the specified substring, or a table starts with the specified series of values.
+---
 --- The function will also return a second value, created by copying the initial value and removing the prefix.
 ---
 ---@generic T : string|table
@@ -1312,7 +1333,8 @@ function Utils.startsWith(value, prefix)
 end
 
 ---
---- Returns whether a string ends with the specified substring, or a table ends with the specified series of values. \
+--- Returns whether a string ends with the specified substring, or a table ends with the specified series of values.
+---
 --- The function will also return a second value, created by copying the initial value and removing the suffix.
 ---
 ---@generic T : string|table
@@ -1559,7 +1581,8 @@ function Utils.stringInsert(str1, str2, pos)
 end
 
 ---
---- Returns a table with values based on Tiled properties. \
+--- Returns a table with values based on Tiled properties.
+---
 --- The function will check for a series of numbered properties starting with the specified `id` string, eg. `"id1"`, followed by `"id2"`, etc.
 ---
 ---@param id string        # The name the series of properties should all start with.
@@ -1572,10 +1595,12 @@ function Utils.parsePropertyList(id, properties)
 end
 
 ---
---- Returns an array of tables with values based on Tiled properties. \
---- The function will check for a series of layered numbered properties started with the specified `id` string, eg. `"id1_1"`, followed by `"id1_2"`, `"id2_1"`, `"id2_2"`, etc. \
---- \
---- The returned table will contain a list of tables correlating to each individual list. \
+--- Returns an array of tables with values based on Tiled properties.
+---
+--- The function will check for a series of layered numbered properties started with the specified `id` string, eg. `"id1_1"`, followed by `"id1_2"`, `"id2_1"`, `"id2_2"`, etc.
+---
+--- The returned table will contain a list of tables correlating to each individual list.
+---
 --- For example, the first table in the returned array will contain the values for `"id1_1"` and `"id1_2"`, the second table will contain `"id2_1"` and `"id2_2"`, etc.
 ---
 ---@param id string        # The name the series of properties should all start with.
@@ -1745,7 +1770,8 @@ function Utils.colliderFromShape(parent, data, x, y, properties)
 end
 
 ---
---- Returns a string with a specified length, filling it with empty spaces by default. Used to make strings consistent lengths for UI. \
+--- Returns a string with a specified length, filling it with empty spaces by default. Used to make strings consistent lengths for UI.
+---
 --- If the specified string has a length greater than the desired length, it will not be adjusted.
 ---
 ---@param str string         # The string to extend.
@@ -1760,8 +1786,10 @@ function Utils.padString(str, len, beginning, with)
 end
 
 ---
---- Finds and returns the scale required to print `str` with the font `font`, such that it's width does not exceed `max_width`. \
---- If a `min_scale` is specified, strings that would have to be squished smaller than it will instead have their remaining part truncated. \
+--- Finds and returns the scale required to print `str` with the font `font`, such that it's width does not exceed `max_width`.
+---
+--- If a `min_scale` is specified, strings that would have to be squished smaller than it will instead have their remaining part truncated.
+---
 --- Returns the input string (truncated if necessary), and the scale to print it at.
 ---
 ---@param str string                # The string to squish and truncate.

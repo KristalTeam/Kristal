@@ -1,5 +1,7 @@
 --- The base class for participants in battles.
---- This class defines shared logic between types of `Battler`, but is not used on its own. \
+---
+--- This class defines shared logic between types of `Battler`, but is not used on its own.
+---
 --- See [`EnemyBattler`](lua://EnemyBattler.init) or [`PartyBattler`](lua://PartyBattler.init) depending on which you are working with, as well as this object.
 ---
 ---@class Battler : Object
@@ -172,8 +174,9 @@ function Battler:healEffect(r, g, b)
     self:sparkle(r, g, b)
 end
 
---- Creates a status text on the battler. \
---- Used for information such as damage numbers, being downed, or missing a hit
+--- Creates a status text on the battler.
+---
+--- This is used for information such as damage numbers, being downed, or missing a hit.
 ---@param x? number The x-coordinate the message should appear at, relative to the battler.
 ---@param y? number The y-coordinate the message should appear at, relative to the battler.
 ---@param type? string The type of message to display:

@@ -1,5 +1,7 @@
---- A Cyber Trash Can that can contain either an Item or some money. \
---- `CyberTrashCan` is an [`Event`](lua://Event.init) - naming an object `cybertrash` on an `objects` layer in a map creates this object. \
+--- A Cyber Trash Can that can contain either an Item or some money.
+---
+--- `CyberTrashCan` is an [`Event`](lua://Event.init) - naming an object `cybertrash` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---@class CyberTrashCan : Event
 ---

@@ -96,10 +96,12 @@ function TiledUtils.parsePropertyList(id, properties)
 end
 
 ---
---- Returns an array of tables with values based on Tiled properties. \
---- The function will check for a series of layered numbered properties started with the specified `id` string, eg. `"id1_1"`, followed by `"id1_2"`, `"id2_1"`, `"id2_2"`, etc. \
---- \
---- The returned table will contain a list of tables correlating to each individual list. \
+--- Returns an array of tables with values based on Tiled properties.
+---
+--- The function will check for a series of layered numbered properties started with the specified `id` string, eg. `"id1_1"`, followed by `"id1_2"`, `"id2_1"`, `"id2_2"`, etc.
+---
+--- The returned table will contain a list of tables correlating to each individual list.
+---
 --- For example, the first table in the returned array will contain the values for `"id1_1"` and `"id1_2"`, the second table will contain `"id2_1"` and `"id2_2"`, etc.
 ---
 ---@param id string        # The name the series of properties should all start with.

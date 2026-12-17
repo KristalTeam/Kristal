@@ -1,7 +1,11 @@
---- The Item class represents all types of item in Kristal. \
---- Items are data files contained in `scripts/data/items` that should extend this class or one of its extensions (see below), and their filepath starting at this location becomes their id, unless an id for them is specified as the second argument to `Class()`. \
---- There are extensions of item that provide additional functionality when extended from: [`HealItem`](lua://HealItem.init) and [`TensionItem`](lua://TensionItem.init) \
---- Items that are Light World equipment should extend [`LightEquipItem`](lua://LightEquipItem.init) instead of this class (it provides all of the same fields and functions as `Item`). \
+--- The Item class represents all types of item in Kristal.
+---
+--- Items are data files contained in `scripts/data/items` that should extend this class or one of its extensions (see below), and their filepath starting at this location becomes their id, unless an id for them is specified as the second argument to `Class()`.
+---
+--- There are extensions of item that provide additional functionality when extended from: [`HealItem`](lua://HealItem.init) and [`TensionItem`](lua://TensionItem.init)
+---
+--- Items that are Light World equipment should extend [`LightEquipItem`](lua://LightEquipItem.init) instead of this class (it provides all of the same fields and functions as `Item`).
+---
 --- Items can be given to the player directly in the code through [`Inventory:addItem()`](lua://Inventory.addItem).
 ---
 ---@class Item : Class
@@ -121,7 +125,8 @@ end
 
 --[[ Callbacks ]]--
 
---- *(Override)* Called when the player tries to equip this item on a character \
+--- *(Override)* Called when the player tries to equip this item on a character.
+---
 --- *If the function returns `false`, the item will not be equipped*
 ---@param character     PartyMember The party member equipping the item
 ---@param replacement?  Item        The item currently in the slot, if one is present
@@ -196,7 +201,8 @@ function Item:onLoad(data) end
 
 -- Light world / Dark world stuff
 
---- *(Override)* Called when the item is checked \
+--- *(Override)* Called when the item is checked.
+---
 --- *By default, responisble for displaying the check message
 function Item:onCheck()
     if type(self:getCheck()) == "table" then
@@ -214,7 +220,8 @@ function Item:onCheck()
         Game.world:showText("* \"" .. self:getName() .. "\" - " .. self:getCheck())
     end
 end
---- *(Override)* Called when the item is tossed \
+--- *(Override)* Called when the item is tossed.
+---
 --- *By default, responsible for displaying a random toss message when in the Light World*
 ---@return boolean success  Whether the item was successfully tossed - return `false` to cancel tossing
 function Item:onToss()

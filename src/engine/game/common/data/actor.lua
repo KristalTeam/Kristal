@@ -1,4 +1,13 @@
---- Actors are a type of data class that represent the visuals of a character - anything that is some type of character, be it the player, an NPC, or an enemy in battle, it will require an actor. \
+--- Actors are a type of data class that represent the visuals of a character - anything that is some type of character, be it the player, an NPC, or an enemy in battle, it will require an actor.
+---
+--- Actors are NOT objects! You cannot spawn an actor, it is *only* data.
+--- If you would like to spawn an actor's sprite, use [`ActorSprite`](lua://ActorSprite) instead.love.filesystem.getAppdataDirectory
+---
+--- Most of the time, though, you'll want to instead create:
+--- - A [`Character`](lua://Character), which is a generic character for cutscenes.
+--- - A [`Follower`](lua://Follower), which is a character that follows the player around in the overworld.
+--- - An [`NPC`](lua://NPC), which is a character that can be interacted with in the overworld.
+---
 --- As a data class, actors are stored in `scripts/data/actors/`, and extend this class. Their filepath starting from here becomes their id, unless an id is specified as an argument to `Class()`.
 ---@class Actor : Class
 ---@overload fun(...) : Actor

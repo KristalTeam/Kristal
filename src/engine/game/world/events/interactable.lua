@@ -1,5 +1,7 @@
---- Interactables are Overworld objects in Kristal that activate scripts, cutscenes, or text, when interacted with. \
---- `Interactable` is an [`Event`](lua://Event.init) - naming an object `interactable` on an `objects` layer in a map creates this object. \
+--- Interactables are Overworld objects in Kristal that activate scripts, cutscenes, or text, when interacted with.
+---
+--- `Interactable` is an [`Event`](lua://Event.init) - naming an object `interactable` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---
 ---@class Interactable : Event
@@ -8,7 +10,7 @@
 ---
 ---@field cutscene  string *[Property `cutscene`]* The name of a cutscene to start when interacting with this object
 ---@field script    string *[Property `script`]* The name of a script file to execute when interacting with this object
---- *[Property `text`]* A line of text to display when interacting with this object \
+--- *[Property `text`]* A line of text to display when interacting with this object
 --- *[Property list `text`]* Several lines of text to display when interacting with this object \
 --- *[Property multi-list `text`]* Several groups of lines of text to display on sequential interactions with this object - all of `text1_i` forms the first interaction, all of `text2_i` forms the second interaction etc...
 ---@field text string[]

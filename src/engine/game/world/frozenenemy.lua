@@ -1,4 +1,5 @@
---- A frozen statue of an enemy that can be interacted with. \
+--- A frozen statue of an enemy that can be interacted with.
+---
 --- Enemies that are frozen in battle will automatically turn into statues when returning to the Overworld.
 ---@class FrozenEnemy : Interactable
 ---

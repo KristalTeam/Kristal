@@ -1,4 +1,5 @@
---- The `World` Object manages everything relating to the overworld in Kristal. \
+--- The `World` Object manages everything relating to the overworld in Kristal.
+---
 --- A globally available instance of `World` is stored in [`Game.world`](lua://Game.world).
 ---
 ---@class World : Object, StateManagedClass
@@ -284,7 +285,8 @@ function World:openMenu(menu, layer)
     return self.menu
 end
 
---- Creates the main overworld menu if it does not exist \
+--- Creates the main overworld menu if it does not exist.
+---
 --- *The [event](lua://KRISTAL_EVENT) `createMenu` is called by this function, which can return a custom menu to use instead of the default Light/Dark menu*
 ---@return LightMenu|DarkMenu
 function World:createMenu()
@@ -587,8 +589,9 @@ function World:startCutscene(group, id, ...)
     return self.cutscene
 end
 
---- Stops the current cutscene \
---- An error will be thrown when trying to stop a cutscene if none are active
+--- Stops the current cutscene.
+---
+--- An error will be thrown when trying to stop a cutscene if none are active.
 function World:stopCutscene()
     if not self.cutscene then
         error("Attempt to stop a cutscene while none are active.")

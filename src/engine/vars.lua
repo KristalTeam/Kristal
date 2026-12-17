@@ -176,15 +176,24 @@ FACINGS = { "right", "down", "left", "up" }
 
 -- Different chase types that can be used by ChaserEnemys.
 ---@enum CHASETYPE
-CHASETYPE = { "linear", "multiplier", "flee" }
+CHASETYPE = {
+    "linear",
+    "multiplier",
+    "flee"
+}
 
---- Different pace types that can be used by ChaserEnemys. \
---- `wander`          - Wanders between the enemy spawn point and several markers in a fixed order. \
---- `randomwander`    - Wanders between the enemy spawn point and several markers at random. \
---- `verticalswing`   - Moves along a sinusodial wave on the y-axis. \
---- `horizontalswing` - Moves along a sinusodial wave on the x-axis.
+--- Different pace types that can be used by ChaserEnemys.
 ---@enum PACETYPE
-PACETYPE = { "wander", "randomwander", "verticalswing", "horizontalswing" }
+PACETYPE = {
+    --- Wanders between the enemy spawn point and several markers in a fixed order.
+    "wander",
+    --- Wanders between the enemy spawn point and several markers at random.
+    "randomwander",
+    --- Moves along a sinusodial wave on the y-axis.
+    "verticalswing",
+    --- Moves along a sinusodial wave on the x-axis.
+    "horizontalswing"
+}
 
 -- exposed events called by Kristal
 --

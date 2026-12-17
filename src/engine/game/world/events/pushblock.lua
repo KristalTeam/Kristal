@@ -1,5 +1,7 @@
---- A Pushable Block! Collision for Pushblocks can be created by adding a `blockcollision` layer to a map. \
---- `PushBlock` is an [`Event`](lua://Event.init) - naming an object `pushblock` on an `objects` layer in a map creates this object. \
+--- A Pushable Block! Collision for Pushblocks can be created by adding a `blockcollision` layer to a map.
+---
+--- `PushBlock` is an [`Event`](lua://Event.init) - naming an object `pushblock` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---
 ---@class PushBlock : Event

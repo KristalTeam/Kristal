@@ -1,13 +1,8 @@
---- A special cutscene class for Legend-style cutscenes. \
---- Write an annotation here about how these cutscenes start!
+--- A special cutscene class for Legend-style cutscenes.
 ---
 ---@class LegendCutscene : Cutscene
 ---
---- A table of preset positions for use with `LegendCutscene:text()`. \
---- Available positions: `"far_left"`, `"far_right"`, `"left"`, `"top_left"`, \
---- `"middle_bottom"`, `"left_bottom"`, `"far_left_bottom"`, `"text_human"`, \
---- `"text_monster"`, `"text_prince"`.
----@field text_positions table
+--- A table of preset positions for use with `LegendCutscene:text()`.
 ---
 --- The speed that newly created text will type at in the cutscene, in characters per frame.
 ---@field speed number
@@ -56,7 +51,8 @@ function LegendCutscene:removeText()
     end
 end
 
---- Sets the typing speed of the legend text. \
+--- Sets the typing speed of the legend text.
+---
 --- Default typing speed is `1`.
 ---@param speed number  The speed, in characters typed per frame.
 function LegendCutscene:setSpeed(speed)
@@ -125,7 +121,8 @@ function LegendCutscene:showCover()
     Game.legend.cover.visible = true
 end
 
---- Sets the texture of the legend's "cover" sprite, which obscures the current slide. \
+--- Sets the texture of the legend's "cover" sprite, which obscures the current slide.
+---
 ---@param texture string The path to the texture to set on the cover sprite.
 function LegendCutscene:setCover(texture)
     Game.legend.cover:setTexture(texture)

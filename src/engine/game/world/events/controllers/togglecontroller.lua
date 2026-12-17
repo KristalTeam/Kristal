@@ -1,6 +1,9 @@
---- A controller that toggles the existence of events in maps in the Overworld. \
---- Unlike load control properties such as `flagcheck` and `cond`, toggle immediately updates the loaded state of objects based on its flag, rather than requiring a room reload. \
---- `ToggleController` is a `controller` - naming an object `toggle` on a `controllers` layer in a map creates this object. \
+--- A controller that toggles the existence of events in maps in the Overworld.
+---
+--- Unlike load control properties such as `flagcheck` and `cond`, toggle immediately updates the loaded state of objects based on its flag, rather than requiring a room reload.
+---
+--- `ToggleController` is a `controller` - naming an object `toggle` on a `controllers` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---
 ---@class ToggleController : Event

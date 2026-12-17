@@ -1,6 +1,9 @@
---- Creates a region in the Overworld that reflects characters inside it. \
---- `MirrorArea` is an [`Event`](lua://Event.init) - naming an object `mirror` on an `objects` layer in a map creates this object. \
---- See this object's Fields for the configurable properties on this object. \
+--- Creates a region in the Overworld that reflects characters inside it.
+---
+--- `MirrorArea` is an [`Event`](lua://Event.init) - naming an object `mirror` on an `objects` layer in a map creates this object.
+---
+--- See this object's Fields for the configurable properties on this object.
+---
 --- To customise how mirror sprites are displayed, refer to [`Actor`](lua://Actor.init)s and their [`mirror_sprites`](lua://Actor.mirror_sprites) table and functions: [`getMirrorSprites`](lua://Actor.getMirrorSprites), [`getMirrorSprite`](lua://Actor.getMirrorSprite)
 ---@class MirrorArea : Event
 ---

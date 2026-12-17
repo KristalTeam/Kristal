@@ -115,7 +115,8 @@ function MathUtils.sign(num)
 end
 
 ---
---- Moves the specified value towards a target value by a specified amount, without exceeding the target. \
+--- Moves the specified value towards a target value by a specified amount, without exceeding the target.
+---
 --- If the target is less than the value, then the amount will be subtracted from the value instead to approach it.
 ---
 ---@param val number     # The initial value.
@@ -133,7 +134,8 @@ function MathUtils.approach(val, target, amount)
 end
 
 ---
---- Moves the specified angle towards a target angle by a specified amount, properly accounting for wrapping around. \
+--- Moves the specified angle towards a target angle by a specified amount, properly accounting for wrapping around.
+---
 --- Will always approach in the direction with the shorter distance.
 ---
 ---@param val number     # The initial angle.
@@ -191,7 +193,8 @@ function MathUtils.inverseLerp(a, b, value)
 end
 
 ---
---- Maps a value between a specified range to its equivalent position in a new range. \
+--- Maps a value between a specified range to its equivalent position in a new range.
+---
 --- Does not automatically clamp.
 ---
 ---@param val number     # The initial value in the initial range.
@@ -212,8 +215,10 @@ function MathUtils.rangeMap(val, min_a, max_a, min_b, max_b)
 end
 
 ---
---- Returns a randomly generated decimal value between the lower bound (inclusive) and the upper bound (exclusive). \
---- If no upper bound is entered, it will be 1. \
+--- Returns a randomly generated decimal value between the lower bound (inclusive) and the upper bound (exclusive).
+---
+--- If no upper bound is entered, it will be 1.
+---
 --- If no lower bound is entered, it will be 0.
 ---
 ---@param upper? number # The upper bound.
@@ -238,7 +243,8 @@ function MathUtils.random(lower, upper)
 end
 
 ---
---- Returns a randomly generated integer value between the lower bound (inclusive) and the upper bound (exclusive). \
+--- Returns a randomly generated integer value between the lower bound (inclusive) and the upper bound (exclusive).
+---
 --- If no lower bound is entered, it will be 0.
 ---
 ---@param upper integer # The upper bound.

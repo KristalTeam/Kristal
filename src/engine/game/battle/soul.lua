@@ -1,5 +1,7 @@
---- The Soul is the object the player controls in battle. \
+--- The Soul is the object the player controls in battle.
+---
 --- The `Soul` global stores the default (red) soul. Custom soul types can be created by extending this class in a new global (using a file in `scripts/objects/` or `scripts/globals/`).
+---
 --- The soul being used in battle is determined by [`Encounter:createSoul`](lua://Encounter.createSoul), and can be altered after the first DEFENDING stage with [`Battle:swapSoul()`](lua://Battle.swapSoul).
 ---
 ---@class Soul : Object
@@ -146,8 +148,9 @@ end
 --- *(Override)* Called when waves are started
 function Soul:onWaveStart() end
 
---- Shatters the soul into several shards \
---- The position of the shards are controlled by [`shard_x_table`](lua://Soul.shard_x_table) and [`shard_y_table`](lua://Soul.shard_y_table)
+--- Shatters the soul into several shards.
+---
+--- The position of the shards are controlled by [`shard_x_table`](lua://Soul.shard_x_table) and [`shard_y_table`](lua://Soul.shard_y_table).
 ---@param count integer The number of shards that the soul should shatter into.
 function Soul:shatter(count)
     Assets.playSound("break2")
@@ -199,8 +202,9 @@ function Soul:isMoving()
     return self.moving_x ~= 0 or self.moving_y ~= 0
 end
 
---- Gets the soul's exact position (including the fractional part) \
---- *The soul's `x` and `y` values are truncated so this must be used for the soul's exact position*
+--- Gets the soul's exact position (including the fractional part).
+---
+--- *The soul's `x` and `y` values are truncated, so this must be used for the soul's exact position*
 ---@param x number
 ---@param y number
 ---@return number exact_x
@@ -404,7 +408,8 @@ function Soul:onDamage(bullet, amount)
     -- Can be overridden, called when the soul actually takes damage from a bullet
 end
 
---- *(Override)* Called when the soul collides with a bullet and before taking damage \
+--- *(Override)* Called when the soul collides with a bullet and before taking damage.
+---
 --- By default, this function is responsible for calling the bullet's collision check, [`Bullet:onCollide()`](lua://Bullet.onCollide)
 ---@param bullet Bullet
 function Soul:onCollide(bullet)
@@ -412,7 +417,8 @@ function Soul:onCollide(bullet)
     bullet:onCollide(self)
 end
 
---- *(Override)* Called when the soul is squished between two solids \
+--- *(Override)* Called when the soul is squished between two solids.
+---
 --- By default, this function is responsible for calling the solid's [`Solid:onSquished`](lua:///Solid.onSquished)
 ---@param solid Solid
 function Soul:onSquished(solid)
@@ -433,7 +439,8 @@ function Soul:shouldDecreaseInvuln()
     return not self.transitioning
 end
 
---- Called every frame from within [`Soul:update()`](lua://Soul.update) if the soul is able to move. \
+--- Called every frame from within [`Soul:update()`](lua://Soul.update) if the soul is able to move.
+---
 --- Movement for the soul based on player input should be controlled within this method.
 function Soul:doMovement()
     local speed = self.speed

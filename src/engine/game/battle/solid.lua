@@ -1,4 +1,5 @@
---- An object that can be spawned in waves using [`Solid(filled, x, y, width, height)`](lua://Solid.init). \
+--- An object that can be spawned in waves using [`Solid(filled, x, y, width, height)`](lua://Solid.init).
+---
 --- This object pushes the soul as it moves and has the capability to squish it, dealing damage.
 ---
 ---@class Solid : Object
@@ -103,7 +104,8 @@ function Solid:doMoveAmount(amount, x_mult, y_mult)
     return soul_collided
 end
 
---- *(Override)* Called whenever this solid squishes the soul. \
+--- *(Override)* Called whenever this solid squishes the soul.
+---
 --- By default, this function is responsible for dealing damage to the soul if the solid deals squish damage.
 ---@param soul Soul
 function Solid:onSquished(soul)

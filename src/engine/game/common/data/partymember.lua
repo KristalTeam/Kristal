@@ -1,4 +1,5 @@
---- The PartyMember class is a type of data class that stores information about a member of the party. \
+--- The PartyMember class is a type of data class that stores information about a member of the party.
+---
 --- PartyMembers are stored in `scripts/data/party`, and extend this class. Their filepath starting from here becomes their id, unless an id is specified as an argument to `Class()`.
 ---@class PartyMember : Class
 ---
@@ -476,7 +477,8 @@ function PartyMember:resetBuffs()
     self.stat_buffs = {}
 end
 
---- Gets this party member's reaction for using or seeing someone use a particular item \
+--- Gets this party member's reaction for using or seeing someone use a particular item
+---
 --- *By default, calls [`item:getReaction()`](lua://Item.getReaction) for reaction text*
 ---@param item Item
 ---@param user PartyMember
@@ -577,8 +579,9 @@ function PartyMember:hasSpell(spell)
     return false
 end
 
---- Replaces one of this party member's spells with another \
---- If `spell` is not in this party member's spell list, they will not learn `replacement`
+--- Replaces one of this party member's spells with a different spell.
+---
+--- If `spell` is not in this party member's spell list, they will **not** learn the new spell.
 ---@param spell string|Spell
 ---@param replacement string
 function PartyMember:replaceSpell(spell, replacement)
@@ -655,7 +658,8 @@ function PartyMember:checkArmor(id)
     return result, count
 end
 
---- *(Override)* Checks whether this party member is able to equip a specific item \
+--- *(Override)* Checks whether this party member is able to equip a specific item.
+---
 --- *By default, calls [`item:canEquip()`](lua://Item.canEquip) to check equippability, and rejects trying to unequip the item if the slot type is `"weapon"`*
 ---@param item          Item?
 ---@param slot_type     string?

@@ -1,5 +1,7 @@
---- Spells are data files that extend this `Spell` class to define a castable spell. \
+--- Spells are data files that extend this `Spell` class to define a castable spell.
+---
 --- Spells are stored in `scripts/data/spells`, and their filepath starting at this location becomes their id, unless an id for them is specified as the second argument to `Class()`.
+---
 --- Spells are learned by [`PartyMember`](lua://PartyMember.init)s, and they can be given a spell by calling [`PartyMember:addSpell()`](lua://PartyMember.addSpell) (likewise, [`PartyMember:removeSpell()`](lua://PartyMember.removeSpell) removes a spell).
 ---
 ---@class Spell : Class
@@ -15,8 +17,10 @@
 ---
 ---@field target string         The target mode of the spell - valid options are `"ally"`, `"party"`, `"enemy"`, `"enemies"`, and `"none"`
 ---
---- Tags that apply to this spell \
---- Tags are used to identify properties of the spell that can be checked by other pieces of code for certain effects, For example: \
+--- Tags that apply to this spell.
+---
+--- Tags are used to identify properties of the spell that can be checked by other pieces of code for certain effects, For example:
+---
 --- The built in tag `spare_tired` will cause the spell to be highlighted if an enemy is TIRED
 ---@field tags string[]
 ---
@@ -72,14 +76,16 @@ function Spell:isUsable(chara) return self.usable end
 ---@return string
 function Spell:getTarget() return self.target end
 
---- *(Override)* Gets whether the spell can be cast in the world \
---- *(Always false by default)*
+--- *(Override)* Gets whether the spell can be cast in the world.
+---
+--- By default, this is `false`.
 ---@param user PartyMember The `PartyMember` this spell belongs to
 ---@return boolean
 function Spell:hasWorldUsage(user) return false end
 
---- *(Override)* Called whenever the spell is cast in the overworld \
---- Code that controls the effect of the spell when cast in the overworld goes here
+--- *(Override)* Called whenever the spell is cast in the overworld.
+---
+--- Code that controls the effect of the spell when cast in the overworld goes here.
 ---@param user PartyMember The user of the spell
 ---@param target PartyMember|PartyMember[]? The target of the spell, if applicable
 function Spell:onWorldCast(user, target) end
@@ -111,8 +117,9 @@ function Spell:getSelectAnimation()
     return self.select_anim or "battle/spell_ready"
 end
 
---- *(Override)* Called when the spell is cast \
---- The code for the effects of the spell (such as damage or healing) should go into this function
+--- *(Override)* Called when the spell is cast.
+---
+--- The code for the effects of the spell (such as damage or healing) should go into this function.
 ---@param user PartyBattler
 ---@param target Battler[]|EnemyBattler|PartyBattler|EnemyBattler[]|PartyBattler[]
 ---@return boolean? finish_action   Whether the spell action finishes automatically, when `false` the action can be manually ended with `Game.battle:finishActionBy(user)` (defaults to `true`)
@@ -120,7 +127,8 @@ function Spell:onCast(user, target)
     -- Returning false here allows you to call 'Game.battle:finishActionBy(user)' yourself
 end
 
---- Called at the start of a spell cast, manages internal functionality \
+--- Called at the start of a spell cast, manages internal functionality.
+---
 --- Don't use this function for spell effects - see [`Spell:onCast()`](lua://Spell.onCast) instead
 ---@param user PartyBattler
 ---@param target Battler[]|EnemyBattler|PartyBattler|EnemyBattler[]|PartyBattler[]

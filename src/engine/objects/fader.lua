@@ -1,4 +1,5 @@
---- A Fader is an Object that can be used to fade the screen in and out, usually using the instance stored at [`Game.fader`](lua://Game.fader) \
+--- A Fader is an Object that can be used to fade the screen in and out, usually using the instance stored at [`Game.fader`](lua://Game.fader)
+---
 --- Modifying the fader's `width`, `height`, `x`, and `y` values can make it only affect a portion of the screen
 ---@class Fader : Object
 ---
@@ -110,7 +111,8 @@ function Fader:transition(middle_callback, end_callback, options)
     )
 end
 
---- Starts a fade out with the given options. \
+--- Starts a fade out with the given options.
+---
 --- A default fadeout will fade to black over `0.25` seconds, fading out the music as well.
 ---@overload fun(self: Fader, options?: table)
 ---@param callback? function    A function that will be called when the fade has finished.
@@ -132,7 +134,8 @@ function Fader:fadeOut(callback, options)
     self.state = "FADEOUT"
 end
 
---- Fades the screen back in with the given options and based on the previous fade out. \
+--- Fades the screen back in with the given options and based on the previous fade out.
+---
 --- A default fadein will fade the screen and music in over `0.25` seconds.
 ---@overload fun(self: Fader, options?: table)
 ---@param callback? function    A function that will be called when the fade has finished.

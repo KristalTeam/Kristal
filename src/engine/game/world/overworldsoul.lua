@@ -1,4 +1,5 @@
---- The soul of the player used when in the Overworld. \
+--- The soul of the player used when in the Overworld.
+---
 --- The Overworld soul defines the player's hitbox against bullets in the Overworld and controls taking damage from them - as such it is only visible if inside a battle area.
 ---@class OverworldSoul : Object
 ---

@@ -1,5 +1,7 @@
---- Recruits are data files that define the properties of recruitable enemies. \
---- Recruits are stored in `scripts/data/recruits`, and extend this class. Their filepath starting from here becomes their id, unless an id is specified as an argument to `Class()`. \
+--- Recruits are data files that define the properties of recruitable enemies.
+---
+--- Recruits are stored in `scripts/data/recruits`, and extend this class. Their filepath starting from here becomes their id, unless an id is specified as an argument to `Class()`.
+---
 --- A recruit is linked to one enemy with the same id as it.
 ---
 ---@class Recruit : Class
@@ -22,7 +24,8 @@
 ---@field box_gradient_type     "bright"|"dark" The type of box gradient the recruit uses, either `"bright"` or `"dark"`
 ---@field box_gradient_color    table           The color used for drawing the box gradient
 ---
---- Controls the recruit sprite shown in the recruit menu box \
+--- Controls the recruit sprite shown in the recruit menu box.
+---
 --- *Usage: Sprite path, x-offset, y-offset, animation speed (in seconds)*
 ---@field box_sprite            [string, number, number, number]
 ---
@@ -33,7 +36,8 @@
 --- *This value is saved to the save file*
 ---@field recruited         integer|boolean
 ---
---- Whether the recruit is hidden in the recruit menu \
+--- Whether the recruit is hidden in the recruit menu.
+---
 --- *This value is saved to the save file*
 ---@field hidden            boolean
 ---

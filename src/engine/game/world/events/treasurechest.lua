@@ -1,5 +1,7 @@
---- A Treasure Chest that can contain either an Item or some money. \
---- `TreasureChest` is an [`Event`](lua://Event.init) - naming an object `chest` on an `objects` layer in a map creates this object. \
+--- A Treasure Chest that can contain either an Item or some money.
+---
+--- `TreasureChest` is an [`Event`](lua://Event.init) - naming an object `chest` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---
 ---@class TreasureChest : Event

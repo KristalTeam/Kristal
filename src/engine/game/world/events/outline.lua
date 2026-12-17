@@ -1,5 +1,7 @@
---- A region in the Overworld that draws a colored stencil outline for all [`Character`](lua://Character.init)'s inside. \
---- `Outline` is an [`Event`](lua://Event.init) - naming an object `outline` on an `objects` layer in a map creates this object. \
+--- A region in the Overworld that draws a colored stencil outline for all [`Character`](lua://Character.init)'s inside.
+---
+--- `Outline` is an [`Event`](lua://Event.init) - naming an object `outline` on an `objects` layer in a map creates this object.
+---
 --- The color of a Character's outline is affected by the [color of it's actor](lua://Actor.getColor)
 ---
 ---@class Outline : Event

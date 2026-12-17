@@ -1,6 +1,9 @@
---- The class that all Battle bullets in Kristal originate from. \
---- Generic bullets can be spawned into a wave with `Wave:spawnBullet(texture, x, y)` \
+--- The class that all Battle bullets in Kristal originate from.
+---
+--- Generic bullets can be spawned into a wave with `Wave:spawnBullet(texture, x, y)`
+---
 --- Files in `scripts/battle/bullets` will also be loaded as bullets and should Extend this class.
+---
 --- Extension bullets can be spawned into a wave with `Wave:spawnBullet(id, ...)` - their `id` defaults to their filepath, starting from `scripts/battle/bullets`. Additional arguments `...` are passed into the bullet type's init function.
 ---
 ---@class Bullet : Object
@@ -86,7 +89,8 @@ function Bullet:getDamage()
     return self.damage or (self.attacker and self.attacker.attack * 5) or 0
 end
 
---- *(Override)* Whether this bullet should swoon the battler if they are downed by it. \
+--- *(Override)* Whether this bullet should swoon the battler if they are downed by it.
+---
 --- Defaults to `false`.
 ---@param damage number # The amount of damage the bullet will deal
 ---@param target PartyBattler|"ANY"|"ALL"|number # The target of the bullet
@@ -120,7 +124,8 @@ function Bullet:getInvulnFrames()
     return self.inv_frames
 end
 
---- *(Override)* Called when the bullet hits the player's soul without invulnerability frames. \
+--- *(Override)* Called when the bullet hits the player's soul without invulnerability frames.
+---
 --- Not calling `super.onDamage()` here will stop the normal damage logic from occurring.
 ---@param soul Soul
 ---@return table<PartyBattler> battlers_hit

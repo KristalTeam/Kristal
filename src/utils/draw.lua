@@ -530,8 +530,10 @@ function Draw.printAlign(text, x, y, align, r, sx, sy, ox, oy, kx, ky)
     end
 end
 
---- This draws the menu rectangle. \
---- In DELTARUNE's demo, the menu box drawing was broken, with some sizes being off by one pixel. \
+--- This draws the menu rectangle.
+---
+--- In DELTARUNE's demo, the menu box drawing was broken, with some sizes being off by one pixel.
+---
 --- We intentionally recreated that, but they fixed it in DELTARUNE (2025), so we... added a config option.
 ---@param x number # The x position of the rectangle.
 ---@param y number # The y position of the rectangle.

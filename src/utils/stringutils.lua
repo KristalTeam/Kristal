@@ -67,8 +67,10 @@ function StringUtils.sub(input, from, to)
 end
 
 ---
---- Splits a string into a new table of strings using a single character as a separator. \
---- More optimized than `Utils.split()`, at the cost of lacking features. \
+--- Splits a string into a new table of strings using a single character as a separator.
+--- 
+--- More optimized than `Utils.split()`, at the cost of lacking features.
+---
 --- **Note**: This function uses `gmatch`, so special characters must be escaped with a `%`.
 ---
 ---@param input string     # The string to separate.
@@ -86,7 +88,8 @@ function StringUtils.splitFast(input, separator)
 end
 
 ---
---- Splits a string into a new table of strings using a substring as a separator. \
+--- Splits a string into a new table of strings using a substring as a separator.
+---
 --- Less optimized than `Utils.splitFast()`, but allows separating with multiple characters, and is more likely to work for *any* string.
 ---
 ---@param input string          # The string to separate.
@@ -137,7 +140,8 @@ function StringUtils.contains(str, filter)
 end
 
 ---
---- Returns whether a string starts with the specified substring. \
+--- Returns whether a string starts with the specified substring.
+---
 --- The function will also return a second value, created by copying the initial value and removing the prefix.
 ---
 ---@param value string     # The value to check the beginning of.
@@ -154,7 +158,8 @@ function StringUtils.startsWith(value, prefix)
 end
 
 ---
---- Returns whether a string ends with the specified substring. \
+--- Returns whether a string ends with the specified substring.
+---
 --- The function will also return a second value, created by copying the initial value and removing the suffix.
 ---
 ---@generic T : string
@@ -247,7 +252,8 @@ function StringUtils.format(str, tbl)
 end
 
 ---
---- Returns a string with a specified length, filling it with empty spaces by default. Used to make strings consistent lengths for UI. \
+--- Returns a string with a specified length, filling it with empty spaces by default. Used to make strings consistent lengths for UI.
+---
 --- If the specified string has a length greater than the desired length, it will not be adjusted.
 ---
 ---@param str string         # The string to extend.
@@ -271,8 +277,10 @@ function StringUtils.pad(str, len, beginning, with)
 end
 
 ---
---- Finds and returns the scale required to print `str` with the font `font`, such that it's width does not exceed `max_width`. \
---- If a `min_scale` is specified, strings that would have to be squished smaller than it will instead have their remaining part truncated. \
+--- Finds and returns the scale required to print `str` with the font `font`, such that it's width does not exceed `max_width`.
+---
+--- If a `min_scale` is specified, strings that would have to be squished smaller than it will instead have their remaining part truncated.
+---
 --- Returns the input string (truncated if necessary), and the scale to print it at.
 ---
 ---@param str string                # The string to squish and truncate.

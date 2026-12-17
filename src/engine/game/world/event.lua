@@ -153,8 +153,9 @@ function Event:getUniqueID()
     end
 end
 
---- Sets the value of the flag named `flag` to `value` \
---- This variant of `Game:setFlag()` interacts with flags specific to this event's unique id
+--- Sets the value of the flag named `flag` to `value`.
+---
+--- This variant of `Game:setFlag()` interacts with flags specific to this event's unique id.
 ---@param flag  string
 ---@param value any
 function Event:setFlag(flag, value)
@@ -164,8 +165,9 @@ function Event:setFlag(flag, value)
     end
 end
 
---- Gets the value of the flag named `flag`, returning `default` if the flag does not exist \
---- This variant of `Game:getFlag()` interacts with flags specific to this event's unique id
+--- Gets the value of the flag named `flag`, returning `default` if the flag does not exist
+---
+--- This variant of `Game:getFlag()` interacts with flags specific to this event's unique id.
 ---@param flag      string
 ---@param default?  any
 function Event:getFlag(flag, default)
@@ -177,8 +179,9 @@ function Event:getFlag(flag, default)
     end
 end
 
---- Adds `amount` to a numeric flag named `flag` (or defines it if it does not exist) \
---- This variant of `Game:addFlag()` interacts with flags specific to this event's unique id
+--- Adds `amount` to a numeric flag named `flag` (or defines it if it does not exist).
+---
+--- This variant of `Game:addFlag()` interacts with flags specific to this event's unique id.
 ---@param flag      string  The name of the flag to add to
 ---@param amt?      number  (Defaults to `1`)
 ---@return number? new_value

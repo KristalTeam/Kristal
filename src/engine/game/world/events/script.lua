@@ -1,5 +1,7 @@
---- Scripts are Overworld events that trigger immediately when the player steps into them. \
---- Naming an object `script` on an `objects` layer in a map creates this object. \
+--- Scripts are Overworld events that trigger immediately when the player steps into them.
+---
+--- Naming an object `script` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---@class Script : Event
 ---

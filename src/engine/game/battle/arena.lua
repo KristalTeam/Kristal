@@ -51,7 +51,8 @@ function Arena:init(x, y, shape)
     self:addChild(self.mask)
 end
 
---- Sets the arena to a rectangle with dimensions `width` by `height`. \
+--- Sets the arena to a rectangle with dimensions `width` by `height`.
+---
 --- *If [`line_width`](lua://Arena.line_width) has been changed, this function makes the arena to reflect that change.*
 ---@param width     number
 ---@param height    number
@@ -59,7 +60,8 @@ function Arena:setSize(width, height)
     self:setShape({ { 0, 0 }, { width, 0 }, { width, height }, { 0, height } })
 end
 
---- Sets the arena to the polygon `shape`. \
+--- Sets the arena to the polygon `shape`.
+---
 --- *If [`line_width`](lua://Arena.line_width) has been changed, this function makes the arena to reflect that change.*
 ---@param shape table<[number, number]>     A table of `{x, y}` coordinates that form a polygon.
 function Arena:setShape(shape)

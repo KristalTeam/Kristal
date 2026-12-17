@@ -1,4 +1,5 @@
---- Encounters detail the setup of unique battles in Kristal, from the enemies that appear to the environment and special mechanics. \
+--- Encounters detail the setup of unique battles in Kristal, from the enemies that appear to the environment and special mechanics.
+---
 --- Encounter files should be placed inside `scripts/battle/encounters/`.
 ---
 ---@class Encounter : Class
@@ -37,7 +38,8 @@ end
 
 -- Callbacks
 
---- *(Override)* Called in [`Battle:postInit()`](lua://Battle.postInit). \
+--- *(Override)* Called in [`Battle:postInit()`](lua://Battle.postInit).
+---
 --- *If this function returns `true`, then the battle will not override any state changes made here.*
 ---@return boolean?
 function Encounter:onBattleInit() end
@@ -61,7 +63,8 @@ function Encounter:onActionsEnd() end
 ---@param undo      boolean         Whether this character's turn was entered by undoing their previously selected action.
 function Encounter:onCharacterTurn(battler, undo) end
 
---- *(Override)* Called when [`Battle:setState()`](lua://Battle.setState) is called. \
+--- *(Override)* Called when [`Battle:setState()`](lua://Battle.setState) is called.
+---
 --- *Changing the state to something other than `new`, or returning `true` will stop the standard state change code for this state change from occurring.*
 ---@param old BattleState
 ---@param new BattleState
@@ -107,7 +110,8 @@ function Encounter:onPartySelect(state_reason, party_index) end
 ---@param party_index   number  The index of the selected enemy on the menu.
 function Encounter:onPartyCancel(state_reason, party_index) end
 
---- *(Override)* Called just before a Game Over. \
+--- *(Override)* Called just before a Game Over.
+---
 --- *If this function returns `true`, then the Game Over will not occur*
 ---@return boolean?
 function Encounter:onGameOver() end
@@ -202,7 +206,9 @@ function Encounter:addEnemy(enemy, x, y, ...)
 end
 
 --- *(Override)* Called to receive the initial encounter text to be displayed on the first turn.
---- (Not called on any other turns unless [`getEncounterText`](lua://Encounter.getEncounterText) can't find any usable text.) \
+---
+--- (This is NOT called on any other turns, unless [`getEncounterText`](lua://Encounter.getEncounterText) can't find any usable text.)
+---
 --- *By default, returns the [encounter `text`](lua://Encounter.text).*
 ---@return string|string[] text # If a table, you should use [next] to advance the text
 ---@return string? portrait # The portrait to show
@@ -212,7 +218,9 @@ function Encounter:getInitialEncounterText()
 end
 
 --- *(Override)* Called to receive the encounter text to be displayed each turn.
---- (Not called on turn one, [`getInitialEncounterText`](lua://Encounter.getInitialEncounterText) is used instead.) \
+---
+--- (This is NOT called on turn one, [`getInitialEncounterText`](lua://Encounter.getInitialEncounterText) is used instead.)
+---
 --- *By default, gets an encounter text from a random enemy, falling back on the encounter's
 --- [encounter text](lua://Encounter.getInitialEncounterText) if none have encounter text.*
 ---@return string|string[] text # If a table, you should use [next] to advance the text
@@ -234,7 +242,8 @@ function Encounter:getEncounterText()
     end
 end
 
---- *(Override)* Retrieves the waves to be used for the next defending phase. \
+--- *(Override)* Retrieves the waves to be used for the next defending phase.
+---
 --- *By default, iterates through all active enemies and selects one wave each using [`EnemyBattler:selectWave()`](lua://EnemyBattler.selectWave)*
 ---@return Wave[]
 function Encounter:getNextWaves()
@@ -374,7 +383,8 @@ function Encounter:getDefendTension(battler)
     return 16
 end
 
---- *(Override)* Whether automatic healing while downed is enabled in this encounter. \
+--- *(Override)* Whether automatic healing while downed is enabled in this encounter.
+---
 --- *By default, returns `true`.*
 ---@param battler PartyBattler The current battler about to auto-heal.
 ---@return boolean
@@ -398,7 +408,8 @@ function Encounter:shouldDecreaseInvuln()
     return Game.battle.soul ~= nil and Game.battle.soul:shouldDecreaseInvuln()
 end
 
---- *(Override)* Creates the battle background for this encounter. \
+--- *(Override)* Creates the battle background for this encounter.
+---
 --- *By default, returns a new instance of [`BattleBackground`](lua://BattleBackground) if the encounter's [background](lua://Encounter.background) property is `true`.
 ---@return BattleBackground? background
 function Encounter:createBackground()
@@ -407,7 +418,8 @@ function Encounter:createBackground()
     end
 end
 
---- *(Override)* Creates the battle darkener for this encounter. \
+--- *(Override)* Creates the battle darkener for this encounter.
+---
 --- *By default, returns a new instance of [`BattleDarkener`](lua://BattleDarkener).
 ---@return BattleDarkener? darkener
 function Encounter:createBattleDarkener()

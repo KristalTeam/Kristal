@@ -190,7 +190,8 @@ function TableUtils.dump(o)
 end
 
 ---
---- Returns every numerically indexed value of a table. \
+--- Returns every numerically indexed value of a table.
+---
 --- This fixes the issue with `unpack()` not returning `nil` values.
 ---
 ---@generic T
@@ -342,7 +343,8 @@ function TableUtils.contains(tbl, val)
 end
 
 ---
---- Rotates the values of a 2-dimensional array. \
+--- Rotates the values of a 2-dimensional array.
+---
 --- As an example, the following table:
 --- ```lua
 --- {
@@ -386,7 +388,8 @@ function TableUtils.rotate(tbl, ccw)
 end
 
 ---
---- Flips the values of a 2-dimensional array, such that its columns become its rows, and vice versa. \
+--- Flips the values of a 2-dimensional array, such that its columns become its rows, and vice versa.
+---
 --- As an example, the following table:
 --- ```lua
 --- {
@@ -613,7 +616,8 @@ function TableUtils.getKeys(t)
 end
 
 ---
---- Returns whether a table starts with the specified values. \
+--- Returns whether a table starts with the specified values.
+---
 --- The function will also return a second value, created by copying the initial value and removing the prefix.
 ---
 ---@param value table      # The table to check the beginning of.
@@ -640,7 +644,8 @@ function TableUtils.startsWith(value, prefix)
 end
 
 ---
---- Returns whether a table ends with the specified values. \
+--- Returns whether a table ends with the specified values.
+---
 --- The function will also return a second value, created by copying the initial value and removing the suffix.
 ---
 ---@param value table      # The table to check the end of.

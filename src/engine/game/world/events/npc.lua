@@ -1,6 +1,9 @@
---- NPCs are an extension of Character that provide the ability to use them in the Overworld similar to an `Event`. \
---- Naming an object `npc` on an `objects` layer in a map creates an NPC. \
---- The actor used for an NPC can be set by defining an `actor` property and setting it to the id of the desired actor. \
+--- NPCs are an extension of Character that provide the ability to use them in the Overworld similar to an `Event`.
+---
+--- Naming an object `npc` on an `objects` layer in a map creates an NPC.
+---
+--- The actor used for an NPC can be set by defining an `actor` property and setting it to the id of the desired actor.
+---
 --- See this object's Fields for other configurable properties on this object.
 ---
 ---@class NPC : Character

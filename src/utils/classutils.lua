@@ -2,7 +2,8 @@
 local ClassUtils = {}
 
 ---
---- Returns the name of a given class, using the name of the global variable for the class. \
+--- Returns the name of a given class, using the name of the global variable for the class.
+---
 --- If it cannot find a global variable associated with the class, it will instead return the name of the class it extends, along with the class's ID.
 ---
 ---@param class table           # The class instance to check.

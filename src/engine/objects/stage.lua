@@ -1,4 +1,5 @@
---- The Stage object in Kristal is designed to be the highest parent object at all times. \
+--- The Stage object in Kristal is designed to be the highest parent object at all times.
+---
 --- All throughout gameplay, the active stage is [`Game.stage`](lua://Game.stage), while when in the Kristal menu, [`Kristal.Stage`](lua://Kristal.Stage) is the stage instead.
 ---
 ---@class Stage : Object

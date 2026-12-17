@@ -1,9 +1,13 @@
---- Waves are the bullet patterns that enemies use in battle. \
---- Waves are defined in files in `scripts/battle/waves/` and should extend this class. \
+--- Waves are the bullet patterns that enemies use in battle.
+---
+--- Waves are defined in files in `scripts/battle/waves/` and should extend this class.
+---
 --- Each wave is assigned an id that defaults to their filepath starting from `scripts/battle/waves`,
---- unless an id is specified as an argument to `Class()`. \
+--- unless an id is specified as an argument to `Class()`.
+---
 --- Wave ids can be placed into an `EnemyBattler`s [`waves`](lua://EnemyBattler.waves) table, or `Wave`s returned from
---- [`EnemyBattler:selectWave()`](lua://EnemyBattler.selectWave) or [`Encounter:getNextWaves()`](lua://Encounter.getNextWaves) to to be used in battle. \
+--- [`EnemyBattler:selectWave()`](lua://EnemyBattler.selectWave) or [`Encounter:getNextWaves()`](lua://Encounter.getNextWaves) to to be used in battle.
+---
 --- Multiple waves can run in a single defending turn, but if multiple attackers select the same wave only one instance is created;
 --- see [`Wave:getAttackers()`](lua://Wave.getAttackers) for determining how many enemies are using a particular wave.
 ---
@@ -40,7 +44,8 @@
 local Wave, super = Class(Object)
 
 --- This function is called when the wave is initialised. Waves are initialised **before** they are due to start,
---- so do not use this function to set up wave logic i.e. timers, bullets, objects, only use it for arena setup and setting fields such as `time`. \
+--- so do not use this function to set up wave logic i.e. timers, bullets, objects, only use it for arena setup and setting fields such as `time`.
+---
 --- See [`Wave:onStart()`](lua://Wave.onStart) for a suitable alternative.
 function Wave:init()
     super.init(self)
@@ -97,7 +102,8 @@ function Wave:update()
     super.update(self)
 end
 
---- *(Override)* Called when the arena is created for the wave, before [`Wave:onStart()`](lua://Wave.onStart) has been called or the transition is completed. \
+--- *(Override)* Called when the arena is created for the wave, before [`Wave:onStart()`](lua://Wave.onStart) has been called or the transition is completed.
+---
 --- *If this function returns true, the wave will start immediately, without waiting for the arena transition*
 ---@return boolean?
 function Wave:onArenaEnter() end
@@ -109,7 +115,8 @@ function Wave:onStart() end
 --- *(Override)* Called at the end of the wave
 ---@param death boolean Whether the wave is ending because the player is about to gameover
 function Wave:onEnd(death) end
---- *(Override)* Called when the wave is about to be ended \
+--- *(Override)* Called when the wave is about to be ended.
+---
 --- *If this function returns true, the wave will not end*
 ---@return boolean?
 function Wave:beforeEnd() end

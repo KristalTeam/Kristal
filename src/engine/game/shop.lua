@@ -1,5 +1,7 @@
---- The class which all Shops in Kristal use. \
---- Shop files should be located in `scripts/shops`, and will use their filepath relative to this location as an id by default. \
+--- The class which all Shops in Kristal use.
+---
+--- Shop files should be located in `scripts/shops`, and will use their filepath relative to this location as an id by default.
+---
 --- Either [`World:shopTransition()`](lua://World.shopTransition) or a [`Transition`](lua://Transition) event with the property `shop` defined can be used to enter shops.
 ---
 ---@class Shop : Object
@@ -51,7 +53,8 @@
 --- Text shown on the right side when you enter the talk menu.
 ---@field talk_text                 string
 ---
---- Defines the text shown when in each of the different SELL submenus. \
+--- Defines the text shown when in each of the different SELL submenus.
+---
 --- The keys `items`, `weapons`, `armors`, and `storage` can be defined for this table.
 ---@field sell_options_text         { items: string, weapons: string, armors: string, storage: string }
 ---
@@ -61,13 +64,17 @@
 --- Whether item prices should be hidden (Defaults to `false`)
 ---@field hide_price                boolean
 ---
---- A table defining the options that will be displayed when on the main menu of the shop (State `MAINMENU`). \
---- Each entry in this table should be a two string table, defining the name of the option first, \
+--- A table defining the options that will be displayed when on the main menu of the shop (State `MAINMENU`).
+---
+--- Each entry in this table should be a two string table, defining the name of the option first,
+---
 --- followed by the name of the [state](lua://shopstate) that the stop should enter when the option is selected.
 ---@field menu_options              table<[string, ShopState]>
 ---
---- A table defining the options that will be displayed when in the SELL menu of the shop (State `SELLMENU`). \
---- Each entry in this table should be a two string table, defining the name of the option first, \
+--- A table defining the options that will be displayed when in the SELL menu of the shop (State `SELLMENU`).
+---
+--- Each entry in this table should be a two string table, defining the name of the option first,
+---
 --- followed by the name of the item storage that should be opened to sell from after.
 ---@field sell_options              table<[string, string]>
 ---
@@ -119,8 +126,8 @@ local Shop, super = Class(Object, "shop")
 ---| "LEAVE"       # The state used to initiate leaving the shop.
 ---| "LEAVING"     # The state used whilst the shop is transitioning out.
 
---- Runs the moment the player enters the shop. \
---- Most dialogue and behaviour of the shop should be defined here. \
+--- Most dialogue and behaviour of the shop should be defined here.
+---
 --- This includes (but is not limited to) defining most standard shop text (excluding TALK menu dialogue),
 --- registering items, talk topics, configuring the [`Shopkeeper`](lua://Shop.shopkeeper), and defining the assets to use (i.e. background and music).
 function Shop:init()
@@ -245,7 +252,8 @@ function Shop:init()
     self.hide_main_menu_currency = false
 end
 
---- A function that runs later than `Shop:init()`, primarily setting up UI elements of the shop. \
+--- A function that runs later than `Shop:init()`, primarily setting up UI elements of the shop.
+---
 --- Code that needs access to variables such as the shop's background Sprite object that would otherwise go in `Shop:init()` should go here.
 function Shop:postInit()
     -- Mutate talks
@@ -343,7 +351,8 @@ function Shop:postInit()
     self.talk_dialogue = { self.dialogue_text, self.right_text }
 end
 
---- *(Override)* Runs every time the player selects a topic in the TALK menu. \
+--- *(Override)* Runs every time the player selects a topic in the TALK menu.
+---
 --- Call [`Shop:startDialogue()`](lua://Shop.startDialogue) from within this function with text appropriate to the selected topic.
 ---@param talk string   The name of the Topic that the player selected.
 function Shop:startTalk(talk) end
@@ -790,7 +799,8 @@ function Shop:replaceTalk(talk, index, color)
     self.talks[index] = { talk, { color = color or COLORS.yellow } }
 end
 
---- Registers a talk topic that will appear in the TALK submenu when specific conditions are met. \
+--- Registers a talk topic that will appear in the TALK submenu when specific conditions are met.
+---
 --- By default, the new topic will appear after the current topic at `index` has been chosen once.
 ---@param talk string The name of the topic.
 ---@param index integer The index that will be replaced with this topic.

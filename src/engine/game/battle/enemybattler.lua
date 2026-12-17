@@ -1,6 +1,9 @@
---- `EnemyBattler`s are a type of `Battler` that represent enemies, defining all their properties and behaviours. \
---- Every enemy defined in a project should be located in its own file in `scripts/battle/enemies/`, and should extend this class. \
---- Each enemy is assigned an id that defaults to their filepath starting from `scripts/battle/enemies`, unless an id is specified as an argument to `Class()`. \
+--- `EnemyBattler`s are a type of `Battler` that represent enemies, defining all their properties and behaviours.
+---
+--- Every enemy defined in a project should be located in its own file in `scripts/battle/enemies/`, and should extend this class.
+---
+--- Each enemy is assigned an id that defaults to their filepath starting from `scripts/battle/enemies`, unless an id is specified as an argument to `Class()`.
+---
 --- Enemies are added to battles in the encounter, with [`Encounter:addEnemy(enemy, x, y, ...)`](lua://Encounter.addEnemy), where `enemy` is their unique id, and all enemies for the current battle reside in [`Game.battle.enemies`](lua://Battle.enemies)
 ---
 --- Recruit data is separate to enemies, see [`Recruit`](lua://Recruit.init) for how to set up a corresponding recruit.
@@ -208,7 +211,8 @@ function EnemyBattler:setTired(bool, hide_message)
     end
 end
 
---- Registers a new ACT for this enemy. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions. \
+--- Registers a new ACT for this enemy. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions.
+---
 --- What happens when this act is used is controlled by [`EnemyBattler:onAct()`](lua://EnemyBattler.onAct) - acts that do not return text there will **softlock** Kristal.
 ---@param name          string          The name of the act
 ---@param description?  string          The short description of the act that appears in the menu
@@ -248,7 +252,8 @@ function EnemyBattler:registerAct(name, description, party, tp, highlight, icons
     return act
 end
 
---- Registers a new Short ACT for this enemy. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions. \
+--- Registers a new Short ACT for this enemy. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions.
+---
 --- What happens when this act is used is controlled by [`EnemyBattler:onShortAct()`](lua://EnemyBattler.onShortAct) - acts that do not return text there will **softlock** Kristal.
 ---@param name          string          The name of the act
 ---@param description?  string          The short description of the act that appears in the menu
@@ -288,7 +293,8 @@ function EnemyBattler:registerShortAct(name, description, party, tp, highlight, 
     return act
 end
 
---- Registers a new ACT for this enemy that is usable by a specific character. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions. \
+--- Registers a new ACT for this enemy that is usable by a specific character. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions.
+---
 --- What happens when this act is used is controlled by [`EnemyBattler:onAct()`](lua://EnemyBattler.onAct) - acts that do not return text there will **softlock** Kristal.
 ---@param char          string          The id of the character that can use this act
 ---@param name          string          The name of the act
@@ -327,7 +333,8 @@ function EnemyBattler:registerActFor(char, name, description, party, tp, highlig
     table.insert(self.acts, act)
 end
 
---- Registers a new Short ACT for this enemy, usable by a specific character. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions. \
+--- Registers a new Short ACT for this enemy, usable by a specific character. This function is best called in [`EnemyBattler:init()`](lua://EnemyBattler.init) for most acts, unless they only appear under specific conditions.
+---
 --- What happens when this act is used is controlled by [`EnemyBattler:onShortAct()`](lua://EnemyBattler.onShortAct) - acts that do not return text there will **softlock** Kristal.
 ---@param char          string          The id of the character that can use this act
 ---@param name          string          The name of the act
@@ -577,10 +584,11 @@ function EnemyBattler:addTemporaryMercy(amount, play_sound, clamp, kill_conditio
     end
 end
 
---- *(Override)* Called when a battler uses mercy on (spares) the enemy \
---- *By default, responsible for sparing the enemy or increasing their mercy points by [`spare_points`](lua://EnemyBattler.spare_points)*
+--- *(Override)* Called when a battler attempts to spare the enemy.
+---
+--- By default, this is responsible for sparing the enemy, or increasing their mercy points by [`spare_points`](lua://EnemyBattler.spare_points).
 ---@param battler PartyBattler
----@return boolean success  Whether the mercy resulted in a spare
+---@return boolean success If false, the enemy will flash yellow to indicate the action failed, by calling [`EnemyBattler:mercyFlash`](lua://EnemyBattler.mercyFlash)
 function EnemyBattler:onMercy(battler)
     if self:canSpare() then
         self:spare()
@@ -591,7 +599,8 @@ function EnemyBattler:onMercy(battler)
     end
 end
 
---- Creates the particular flash effect used when a party member uses mercy on the enemy, but the spare fails
+--- Creates the flash effect used when a party member attempts to spare the enemy, but the spare fails.
+---
 ---@param color? Color The color the enemy should flash (defaults to yellow)
 function EnemyBattler:mercyFlash(color)
     color = color or { 1, 1, 0 }
@@ -757,7 +766,8 @@ function EnemyBattler:getCheckText(battler)
     end
 end
 
---- *(Override)* Called when an ACT on this enemy starts \
+--- *(Override)* Called when an ACT on this enemy starts.
+---
 --- *By default, sets the sprties of all battlers involved in the act to `"battle/act"`
 ---@param battler PartyBattler  The battler using this act - if it is a multi-act, this only specifies the one who used the command
 ---@param name string           The name of the act used
@@ -771,12 +781,16 @@ function EnemyBattler:onActStart(battler, name)
     end
 end
 
---- *(Override)* Called when an ACT (including X-Acts, excluding short acts, see [`EnemyBattler:onShortAct()`](lua://EnemyBattler.onShortAct)) is used on this enemy - This function should be overriden to define behaviour for every act \
---- *By default, manages the `"Check"` act - call `super.onAct(self, battler, name)` in any override to ensure Check is still handled* \
---- *Acts will **softlock** Kristal if a string value or table is not returned by this function when they are used*
+--- *(Override)* Called when an ACT (including X-Acts, excluding short acts, see [`EnemyBattler:onShortAct()`](lua://EnemyBattler.onShortAct)) is used on this enemy.
+---
+--- This function should be overriden to define behaviour for every act!
+---
+--- *By default, manages the `"Check"` act. Call `super.onAct(self, battler, name)` to ensure that Check is still handled, unless you want to handle it yourself.*
+---
+--- If no text is returned, the battle will wait indefinitely until [Battle:finishAction](lua://Battle.finishAction) is called. Be careful, because this could lead to a softlock if the action is never finished!
 ---@param battler   PartyBattler
 ---@param name      string
----@return string[]|string? text
+---@return string[]|string? text The act text to display.
 function EnemyBattler:onAct(battler, name)
     if name == "Check" then
         self:onCheck(battler)
@@ -784,7 +798,11 @@ function EnemyBattler:onAct(battler, name)
     end
 end
 
---- *(Override)* Called when a short ACT is used, functions identically to [`EnemyBattler:onAct()`](lua://EnemyBattler.onAct) but for short acts
+--- *(Override)* Called when a short ACT is used.
+---
+--- This functions almost identically to [`EnemyBattler:onAct()`](lua://EnemyBattler.onAct), but is for short acts.
+---
+--- Unlike normal acts, short acts do not support things like minigames, so returning nothing will not pause the battle.
 ---@param battler   PartyBattler
 ---@param name      string
 ---@return string[]|string? text
@@ -888,14 +906,15 @@ function EnemyBattler:forceDefeat(amount, battler)
     self:onDefeat(amount, battler)
 end
 
---- *(Override)* Gets the tension earned by hitting this enemy \
+--- *(Override)* Gets the tension earned by hitting this enemy
+---
 --- *By default, returns `points / 25`, or if you have reduced tension, `points / 65`*
 ---@param points number The points of the hit, based on closeness to the target box when attacking, maximum value is `150`
 ---@return number tension
 function EnemyBattler:getAttackTension(points)
     -- Kristal transforms tension from 0-250 (DR) to 0-100.
     -- In Deltarune, this is (10 * 2.5), except for JEVIL where it's (15 * 2.5)
-    -- And in reduced battles, it's (26 * 2.5)
+    -- In reduced battles, it's (26 * 2.5)
 
     if Game.battle:hasReducedTension() then
         return points / 65
@@ -903,7 +922,8 @@ function EnemyBattler:getAttackTension(points)
     return points / 25
 end
 
---- *(Override)* Gets the attack damage dealt to this enemy \
+--- *(Override)* Calculates the attack damage which would be dealt to this enemy, including the attacker's attack stat, their attack strength ("points") and this enemy's defense.
+---
 --- *By default, returns `damage` if it is a number greater than 0, otherwise using the attacking `battler` and `points` against this enemy's `defense` to calculate damage*
 ---@param damage    number
 ---@param battler   PartyBattler
@@ -920,7 +940,8 @@ end
 ---@return string? sound
 function EnemyBattler:getDamageSound() end
 
---- *(Override)* Called when an enemy is hurt \
+--- *(Override)* Called when an enemy is hurt.
+---
 --- *By default, starts the hit effects including shaking, hurt sprite, and checks whether the enemy can be made TIRED*
 ---@param damage    number
 ---@param battler?  PartyBattler    The battler that dealt the damage
@@ -943,7 +964,8 @@ function EnemyBattler:applyDamageShake()
     self:getActiveSprite():shake(9, 0, 1, 2 / 30, true)
 end
 
---- *(Override)* Called when this enemy finishes hurting \
+--- *(Override)* Called when this enemy's hurt animation should end.
+---
 --- *By default, stops the hurt shake and resets the enemy's sprite.
 function EnemyBattler:onHurtEnd()
     self:getActiveSprite():stopShake()
@@ -955,7 +977,8 @@ end
 ---@param attacked? boolean
 function EnemyBattler:onDodge(battler, attacked) end
 
---- *(Override)* Called when an enemy is defeated through violence \
+--- *(Override)* Called when an enemy is defeated through violence.
+---
 --- *By default, makes the enemy run via [`EnemyBattler:onDefeatRun()`](lua://EnemyBattler.onDefeatRun) if [`exit_on_defeat`](lua://EnemyBattler.exit_on_defeat) is `true`
 ---@param damage?    number
 ---@param battler?   PartyBattler
@@ -1034,8 +1057,9 @@ function EnemyBattler:heal(amount, sparkle_color)
     self:healEffect(unpack(sparkle_color or {}))
 end
 
---- Freezes this enemy and defeats them with the reason `"FROZEN"` \
---- If this enemy can not be frozen, it acts as if it was defeated though violence normally instead
+--- Freezes this enemy and defeats them with the reason `"FROZEN"`.
+---
+--- If this enemy can not be frozen, it acts as if it was defeated though violence normally instead.
 function EnemyBattler:freeze()
     if not self.can_freeze then
         self:onDefeat()
@@ -1175,16 +1199,18 @@ function EnemyBattler:canDeepCopy()
     return false
 end
 
---- Sets the value of the flag named `flag` to `value` \
---- This variant of `Game:setFlag()` interacts with flags specific to this enemy id
+--- Sets the value of the flag named `flag` to `value`.
+---
+--- This variant of `Game:setFlag()` interacts with flags specific to this enemy id.
 ---@param flag  string
 ---@param value any
 function EnemyBattler:setFlag(flag, value)
     Game:setFlag("enemy#" .. self.id .. ":" .. flag, value)
 end
 
---- Gets the value of the flag named `flag`, returning `default` if the flag does not exist \
---- This variant of `Game:getFlag()` interacts with flags specific to this enemy id
+--- Gets the value of the flag named `flag`, returning `default` if the flag does not exist.
+---
+--- This variant of `Game:getFlag()` interacts with flags specific to this enemy id.
 ---@param flag      string
 ---@param default?  any
 ---@return any
@@ -1192,8 +1218,9 @@ function EnemyBattler:getFlag(flag, default)
     return Game:getFlag("enemy#" .. self.id .. ":" .. flag, default)
 end
 
---- Adds `amount` to a numeric flag named `flag` (or defines it if it does not exist) \
---- This variant of `Game:addFlag()` interacts with flags specific to this enemy id
+--- Adds `amount` to a numeric flag named `flag` (or defines it if it does not exist).
+---
+--- This variant of `Game:addFlag()` interacts with flags specific to this enemy id.
 ---@param flag      string  The name of the flag to add to
 ---@param amount?   number  (Defaults to `1`)
 ---@return number new_value

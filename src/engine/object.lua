@@ -1,4 +1,5 @@
---- The base class of all objects in Kristal. \
+--- The base class of all objects in Kristal.
+---
 --- When added to the stage, an object will be updated and rendered.
 ---
 ---@class Object : Class
@@ -12,7 +13,8 @@
 ---@field last_x   number  The horizontal position of the object in the previous frame.
 ---@field last_y   number  The vertical position of the object in the previous frame.
 ---
---- The color of the object in the form {R, G, B}. \
+--- The color of the object in the form {R, G, B}.
+---
 --- The values of R, G, and B are between 0 and 1.
 ---@field color {[1]: number, [2]: number, [3]: number}
 ---
@@ -28,50 +30,66 @@
 ---@field physics physics_table A table of data, defining ways the object should automatically move when updating.
 ---@field graphics graphics_table A table of data, defining ways the object's properties should automatically update.
 ---
---- The horizontal origin of the object. \
---- Origin is used to define the point that the object is scaled, rotated, and positioned from. \
---- This determines where the position (0, 0) is within the object. \
---- \
---- If `origin_exact` is false, the origin will be a ratio relative to the object's `width` and `height`, meaning an origin of 0.5, 0.5 will cause the object to be centered. \
+--- The horizontal origin of the object.
+---
+--- Origin is used to define the point that the object is scaled, rotated, and positioned from.
+---
+--- This determines where the position (0, 0) is within the object.
+---
+--- If `origin_exact` is false, the origin will be a ratio relative to the object's `width` and `height`, meaning an origin of 0.5, 0.5 will cause the object to be centered.
+---
 --- If it is true, then the origin will be measured in exact pixels.
 ---@field origin_x number
---- The vertical origin of the object. \
---- Origin is used to define the point that the object is scaled, rotated, and positioned from. \
---- This determines where the position (0, 0) is within the object. \
---- \
---- If `origin_exact` is false, the origin will be a ratio relative to the object's `width` and `height`, meaning an origin of 0.5, 0.5 will cause the object to be centered. \
+--- The vertical origin of the object.
+---
+--- Origin is used to define the point that the object is scaled, rotated, and positioned from.
+---
+--- This determines where the position (0, 0) is within the object.
+---
+--- If `origin_exact` is false, the origin will be a ratio relative to the object's `width` and `height`, meaning an origin of 0.5, 0.5 will cause the object to be centered.
+---
 --- If it is true, then the origin will be measured in exact pixels.
 ---@field origin_y number
 ---@field origin_exact boolean Whether the object's origin is measured as a ratio of its `width` and `height`, or in exact pixels. (Defaults to false)
---- The horizontal scale origin of the object. \
+--- The horizontal scale origin of the object.
+---
 --- Scale origin overrides the object's origin, and defines where the object will scale from.
 ---@field scale_origin_x number?
---- The vertical scale origin of the object. \
+--- The vertical scale origin of the object.
+---
 --- Scale origin overrides the object's origin, and defines where the object will scale from.
 ---@field scale_origin_y number?
 ---@field scale_origin_exact boolean Whether the object's scale origin is measured as a ratio of its `width` and `height`, or in exact pixels. (Defaults to false)
---- The horizontal rotation origin of the object. \
+--- The horizontal rotation origin of the object.
+---
 --- Rotation origin overrides the object's origin, and defines where the object will rotate from.
 ---@field rotation_origin_x number?
---- The vertical rotation origin of the object. \
+--- The vertical rotation origin of the object.
+---
 --- Rotation origin overrides the object's origin, and defines where the object will rotate from.
 ---@field rotation_origin_y number?
 ---@field rotation_origin_exact boolean Whether the object's rotation origin is measured as a ratio of its `width` and `height`, or in exact pixels. (Defaults to false)
 ---
---- The horizontal camera origin of the object. (Defaults to 0.5) \
+--- The horizontal camera origin of the object. (Defaults to 0.5)
+---
 --- Camera origin defines what position on the object a camera attached to it should follow.
 ---@field camera_origin_x number
---- The vertical camera origin of the object. (Defaults to 0.5) \
+--- The vertical camera origin of the object. (Defaults to 0.5)
+---
 --- Camera origin defines what position on the object a camera attached to it should follow.
 ---@field camera_origin_y number
 ---@field camera_origin_exact boolean Whether the object's camera origin is measured as a ratio of its `width` and `height`, or in exact pixels. (Defaults to false)
 ---
---- How much an object's position will be affected by the camera horizontally. \
---- A value of 1 means it fully moves with the camera (aka default behavior), and a value of 0 means it will not move at all when the camera moves. \
+--- How much an object's position will be affected by the camera horizontally.
+---
+--- A value of 1 means it fully moves with the camera (aka default behavior), and a value of 0 means it will not move at all when the camera moves.
+---
 --- Parallax will only affect an object if its parent has a camera.
 ---@field parallax_x number?
---- How much an object's position will be affected by the camera vertically. \
---- A value of 1 means it fully moves with the camera (aka default behavior), and a value of 0 means it will not move at all when the camera moves. \
+--- How much an object's position will be affected by the camera vertically.
+---
+--- A value of 1 means it fully moves with the camera (aka default behavior), and a value of 0 means it will not move at all when the camera moves.
+---
 --- Parallax will only affect an object if its parent has a camera.
 ---@field parallax_y number?
 ---@field parallax_origin_x number The horizontal position on the object's parent that the object's parallax will orient around.
@@ -90,9 +108,10 @@
 ---
 ---@field timescale number A multiplier that determines the speed at which the object updates.
 ---
---- The layer of the object within its parent. \
---- Objects update and draw their children in order sorted by layer. Objects with a higher layer will update and draw later than objects with lower layers. \
---- \
+--- The layer of the object within its parent.
+---
+--- Objects update and draw their children in order sorted by layer. Objects with a higher layer will update and draw later than objects with lower layers.
+---
 --- All children of an object will draw at the same visual layer as the parent. In other words, a child cannot render above an object that is higher than its parent, even if its own layer is higher.
 ---@field layer number
 ---
@@ -126,8 +145,10 @@ Object.CACHE_ATTEMPTS = 0
 Object.CACHED = {}
 Object.CACHED_FULL = {}
 
---- Begin caching the transforms of all objects. \
---- This should be called before any collision checks, and ended with Object.endCache(). \
+--- Begin caching the transforms of all objects.
+---
+--- This should be called before any collision checks, and ended with Object.endCache().
+---
 --- If an object is moved mid-cache, call Object.uncache() on it.
 function Object.startCache()
     Object.CACHE_ATTEMPTS = Object.CACHE_ATTEMPTS + 1
@@ -156,7 +177,8 @@ function Object._clearCache()
     Object.CACHED_FULL = {}
 end
 
---- Uncache an object's transform, if Object.startCache() is active. \
+--- Uncache an object's transform, if Object.startCache() is active.
+---
 --- This recalculates the object's transform and all of its children, incase it was moved.
 function Object.uncache(obj)
     if Object.CACHE_TRANSFORMS then
@@ -211,20 +233,18 @@ function Object:init(x, y, width, height)
     -- Whether this object's color will be multiplied by its parent's color
     self.inherit_color = false
 
-    -- Origin of the object's position
     self.origin_x = 0
     self.origin_y = 0
     self.origin_exact = false
-    -- Origin of the object's scaling
+
     self.scale_origin_x = nil
     self.scale_origin_y = nil
     self.scale_origin_exact = false
-    -- Origin of the object's rotation
+
     self.rotation_origin_x = nil
     self.rotation_origin_y = nil
     self.rotation_origin_exact = nil
 
-    -- Origin where the camera will attach to for this object
     self.camera_origin_x = 0.5
     self.camera_origin_y = 0.5
     self.camera_origin_exact = false
@@ -289,7 +309,8 @@ end
 --[[ Common overrides ]]
 --
 
---- *(Override)* Called every frame by its parent if the object is active. \
+--- *(Override)* Called every frame by its parent if the object is active.
+---
 --- By default, updates its physics and graphics tables, and its children.
 function Object:update()
     self:updatePhysicsTransform()
@@ -302,7 +323,8 @@ function Object:update()
     end
 end
 
---- *(Override)* Called every frame by its parent during drawing if the object is visible. \
+--- *(Override)* Called every frame by its parent during drawing if the object is visible.
+---
 --- By default, draws its children.
 function Object:draw()
     self:drawChildren()
@@ -316,12 +338,14 @@ function Object:onAdd(parent) end
 ---@param parent Object The parent that the object is being removed from.
 function Object:onRemove(parent) end
 
---- *(Override)* Called when the object is first added to the Game stage, via `parent:addChild(self)` or `self:setParent(parent)`. \
+--- *(Override)* Called when the object is first added to the Game stage, via `parent:addChild(self)` or `self:setParent(parent)`.
+---
 --- Will not be called when changing to a new parent via `self:setParent(new_parent)` if the object had a parent prior.
 ---@param stage Object The Stage object that the object is being added to.
 function Object:onAddToStage(stage) end
 
---- *(Override)* Called when the object is removed from the Game stage via `self:remove()` or `parent:removeChild(self)`. \
+--- *(Override)* Called when the object is removed from the Game stage via `self:remove()` or `parent:removeChild(self)`.
+---
 --- Will not be called when changing to a new parent via `self:setParent(new_parent)`.
 ---@param stage Object The Stage object that the object was a child of.
 function Object:onRemoveFromStage(stage) end
@@ -342,7 +366,8 @@ function Object:onRemoveFromStage(stage) end
 ---@field move_target?      table?   A table containing data defined by `Object:slideTo()` or `Object:slideToSpeed()`.
 ---@field move_path?        table?   A table containing data defined by `Object:slidePath()`.
 
---- Resets all of the object's `physics` table values to their default values, \
+--- Resets all of the object's `physics` table values to their default values,
+---
 --- making it so it will stop moving if it was before.
 function Object:resetPhysics()
     self.physics = {
@@ -397,7 +422,8 @@ end
 ---@field shake_timer    number       *(Used internally)* A timer used to invert the object's shake direction.
 ---@field shake_ignorescale boolean  If the shake amount should ignore the object's and its parents' scales.
 
---- Resets all of the object's `graphics` table values to their default values, \
+--- Resets all of the object's `graphics` table values to their default values,
+---
 --- making it so it will stop transforming if it was before.
 function Object:resetGraphics()
     self.graphics = {
@@ -784,7 +810,8 @@ end
 ---@return number a The `alpha` value of the object.
 function Object:getColor() return self.color[1], self.color[2], self.color[3], self.alpha end
 
---- Sets the object's `origin_x` and `origin_y` values to the specified origin, and sets `origin_exact` to false. \
+--- Sets the object's `origin_x` and `origin_y` values to the specified origin, and sets `origin_exact` to false.
+---
 --- The origin set by this function will therefore be a ratio relative to the object's width and height.
 ---@param x  number The value to set `origin_x` to.
 ---@param y? number The value to set `origin_y` to. (Defaults to the `x` parameter)
@@ -803,7 +830,8 @@ function Object:getOrigin()
     end
 end
 
---- Sets the object's `origin_x` and `origin_y` values to the specified origin, and sets `origin_exact` to true. \
+--- Sets the object's `origin_x` and `origin_y` values to the specified origin, and sets `origin_exact` to true.
+---
 --- The origin set by this function will therefore be in exact pixels.
 ---@param x  number The value to set `origin_x` to.
 ---@param y? number The value to set `origin_y` to. (Defaults to the `x` parameter)
@@ -822,7 +850,8 @@ function Object:getOriginExact()
     end
 end
 
---- Sets the object's `scale_origin_x` and `scale_origin_y` values to the specified origin, and sets `scale_origin_exact` to false. \
+--- Sets the object's `scale_origin_x` and `scale_origin_y` values to the specified origin, and sets `scale_origin_exact` to false.
+---
 --- The scaling origin set by this function will therefore be a ratio relative to the object's width and height.
 ---@param x  number The value to set `scale_origin_x` to.
 ---@param y? number The value to set `scale_origin_y` to. (Defaults to the `x` parameter)
@@ -830,7 +859,8 @@ function Object:setScaleOrigin(x, y)
     self.scale_origin_x = x or 0; self.scale_origin_y = y or x or 0; self.scale_origin_exact = false
 end
 
---- Returns the scaling origin of the object, simplifying to be a ratio relative to its width and height if its current scaling origin is exact. \
+--- Returns the scaling origin of the object, simplifying to be a ratio relative to its width and height if its current scaling origin is exact.
+---
 --- If the object doesn't have a scaling origin defined, it will return `self:getOrigin()` instead.
 ---@return number x The horizontal scaling origin of the object.
 ---@return number y The vertical scaling origin of the object.
@@ -844,7 +874,8 @@ function Object:getScaleOrigin()
     end
 end
 
---- Sets the object's `scale_origin_x` and `scale_origin_y` values to the specified origin, and sets `scale_origin_exact` to true. \
+--- Sets the object's `scale_origin_x` and `scale_origin_y` values to the specified origin, and sets `scale_origin_exact` to true.
+---
 --- The scaling origin set by this function will therefore be in exact pixels.
 ---@param x  number The value to set `scale_origin_x` to.
 ---@param y? number The value to set `scale_origin_y` to. (Defaults to the `x` parameter)
@@ -852,7 +883,8 @@ function Object:setScaleOriginExact(x, y)
     self.scale_origin_x = x or 0; self.scale_origin_y = y or x or 0; self.scale_origin_exact = true
 end
 
---- Returns the scaling origin of the object, multiplying to give the exact pixels if its current scaling origin is not exact. \
+--- Returns the scaling origin of the object, multiplying to give the exact pixels if its current scaling origin is not exact.
+---
 --- If the object doesn't have a scaling origin defined, it will return `self:getOriginExact()` instead.
 ---@return number x The horizontal scaling origin of the object.
 ---@return number y The vertical scaling origin of the object.
@@ -866,7 +898,8 @@ function Object:getScaleOriginExact()
     end
 end
 
---- Sets the object's `rotation_origin_x` and `rotation_origin_y` values to the specified origin, and sets `rotation_origin_exact` to false. \
+--- Sets the object's `rotation_origin_x` and `rotation_origin_y` values to the specified origin, and sets `rotation_origin_exact` to false.
+---
 --- The rotation origin set by this function will therefore be a ratio relative to the object's width and height.
 ---@param x  number The value to set `rotation_origin_x` to.
 ---@param y? number The value to set `rotation_origin_y` to. (Defaults to the `x` parameter)
@@ -874,7 +907,8 @@ function Object:setRotationOrigin(x, y)
     self.rotation_origin_x = x or 0; self.rotation_origin_y = y or x or 0; self.rotation_origin_exact = false
 end
 
---- Returns the rotation origin of the object, simplifying to be a ratio relative to its width and height if its current rotation origin is exact. \
+--- Returns the rotation origin of the object, simplifying to be a ratio relative to its width and height if its current rotation origin is exact.
+---
 --- If the object doesn't have a rotation origin defined, it will return `self:getOrigin()` instead.
 ---@return number x The horizontal rotation origin of the object.
 ---@return number y The vertical rotation origin of the object.
@@ -888,7 +922,8 @@ function Object:getRotationOrigin()
     end
 end
 
---- Sets the object's `rotation_origin_x` and `rotation_origin_y` values to the specified origin, and sets `rotation_origin_exact` to true. \
+--- Sets the object's `rotation_origin_x` and `rotation_origin_y` values to the specified origin, and sets `rotation_origin_exact` to true.
+---
 --- The rotation origin set by this function will therefore be in exact pixels.
 ---@param x  number The value to set `rotation_origin_x` to.
 ---@param y? number The value to set `rotation_origin_y` to. (Defaults to the `x` parameter)
@@ -896,7 +931,8 @@ function Object:setRotationOriginExact(x, y)
     self.rotation_origin_x = x or 0; self.rotation_origin_y = y or x or 0; self.rotation_origin_exact = true
 end
 
---- Returns the rotation origin of the object, multiplying to give the exact pixels if its current rotation origin is not exact. \
+--- Returns the rotation origin of the object, multiplying to give the exact pixels if its current rotation origin is not exact.
+---
 --- If the object doesn't have a rotation origin defined, it will return `self:getOriginExact()` instead.
 ---@return number x The horizontal rotation origin of the object.
 ---@return number y The vertical rotation origin of the object.
@@ -910,7 +946,8 @@ function Object:getRotationOriginExact()
     end
 end
 
---- Sets the object's `camera_origin_x` and `camera_origin_y` values to the specified origin, and sets `camera_origin_exact` to false. \
+--- Sets the object's `camera_origin_x` and `camera_origin_y` values to the specified origin, and sets `camera_origin_exact` to false.
+---
 --- The camera origin set by this function will therefore be a ratio relative to the object's width and height.
 ---@param x  number The value to set `camera_origin_x` to.
 ---@param y? number The value to set `camera_origin_y` to. (Defaults to the `x` parameter)
@@ -929,7 +966,8 @@ function Object:getCameraOrigin()
     end
 end
 
---- Sets the object's `camera_origin_x` and `camera_origin_y` values to the specified origin, and sets `camera_origin_exact` to true. \
+--- Sets the object's `camera_origin_x` and `camera_origin_y` values to the specified origin, and sets `camera_origin_exact` to true.
+---
 --- The camera origin set by this function will therefore be in exact pixels.
 ---@param x  number The value to set `camera_origin_x` to.
 ---@param y? number The value to set `camera_origin_y` to. (Defaults to the `x` parameter)
@@ -948,9 +986,8 @@ function Object:getCameraOriginExact()
     end
 end
 
---- *(Override)* \
---- By default, returns true.
----@return boolean attached Whether a Camera attached to this object should follow it.
+--- *(Override)* Determines whether a Camera attached to this object should follow it. By default, returns `true`.
+---@return boolean attached
 function Object:isCameraAttachable() return true end
 
 --- Sets the object's `parallax_x` and `parallax_y` to the specified parallax.
@@ -1119,7 +1156,8 @@ function Object:setHitbox(x, y, w, h)
     self:setCollider(Hitbox(self, x, y, w, h))
 end
 
---- *(Override)* Used by World to determine what position should be used when sorting its layer. \
+--- *(Override)* Used by World to determine what position should be used when sorting its layer.
+---
 --- By default, returns `self:getRelativePos(self.width/2, self.height)`.
 ---@return number x The horizontal position to use.
 ---@return number y The vertical position to use.
@@ -1127,28 +1165,30 @@ function Object:getSortPosition()
     return self:getRelativePos(self.width / 2, self.height)
 end
 
---- *(Override)* \
---- By default, returns `self.debug_select`.
----@return boolean can_select Whether the object can be selected by the Object Selection debug feature.
+--- *(Override)* Whether the object can be selected by the Object Selection debug feature. By default, returns `self.debug_select`.
+---@return boolean can_select
 function Object:canDebugSelect()
     return self.debug_select
 end
 
---- *(Override)* Returns a table defining the rectangle to use for selecting the object with the Object Selection debug feature. \
+--- *(Override)* Returns a table defining the rectangle to use for selecting the object with the Object Selection debug feature.
+---
 --- By default, returns `self.debug_rect`, or a rectangle with the same width and height as the object if `self.debug_rect` is `nil`.
 ---@return table rectangle A table containing 4 number values, defining the `x`, `y`, `width` and `height` of the selection rectangle.
 function Object:getDebugRectangle()
     return self.debug_rect or { 0, 0, self.width, self.height }
 end
 
---- *(Override)* \
+--- *(Override)* A list of strings to display if the object is selected by the Object Selection debug feature.
+---
 --- By default, returns an empty table.
----@return table info A list of strings to display if the object is selected by the Object Selection debug feature.
+---@return table info
 function Object:getDebugInfo()
     return {}
 end
 
---- *(Override)* Defines options that can be used when selecting the object with the Object Selection debug feature. \
+--- *(Override)* Defines options that can be used when selecting the object with the Object Selection debug feature.
+---
 --- By default, defines options that all objects use.
 ---@param context ContextMenu The menu object containing the debug options that can be used.
 --- To define an option, use `context:addMenuItem(name: string, description: string, code: function)`, where:
@@ -1289,7 +1329,8 @@ function Object:getStage()
     end
 end
 
---- Returns the object's color and alpha. \
+--- Returns the object's color and alpha.
+---
 --- If the object's `inherit_color` is true, the result is multiplied by its parent's color and alpha, to get the color it should draw at.
 ---@return number r The red value of the object's draw color.
 ---@return number g The green value of the object's draw color.
@@ -1313,8 +1354,10 @@ function Object:applyScissor()
     end
 end
 
---- Adds a DrawFX to the object. \
---- DrawFX are classes that can apply visual effects to an object when drawing it. \
+--- Adds a DrawFX to the object.
+---
+--- DrawFX are classes that can apply visual effects to an object when drawing it.
+---
 --- Each effect will be applied in sequence, with effects of higher priority rendering later.
 ---@generic T : DrawFX
 ---@param fx T The DrawFX instance to add to the object.
@@ -1566,7 +1609,8 @@ function Object:explode(x, y, dont_remove, options)
     end
 end
 
---- Adds the specified object as a child to this object, and adds it to a stage if it was not added to one previously. \
+--- Adds the specified object as a child to this object, and adds it to a stage if it was not added to one previously.
+---
 --- Calls `child:onAdd(self)`.
 ---@generic T : Object
 ---@param child T The object to be added.
@@ -1585,7 +1629,8 @@ function Object:addChild(child)
     return child
 end
 
---- Removes the specified object from this object's children, and removes it from its stage. \
+--- Removes the specified object from this object's children, and removes it from its stage.
+---
 --- Calls `child:onRemove(self)`.
 ---@generic T : Object
 ---@param child T The object to be removed.

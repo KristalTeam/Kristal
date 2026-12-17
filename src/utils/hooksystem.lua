@@ -4,8 +4,10 @@ local HookSystem = {}
 HookSystem.__MOD_HOOKS = {}
 
 ---
---- Replaces a function within a class with a new function. \
---- Also allows calling the original function, allowing you to add code to the beginning or end of existing functions. \
+--- Replaces a function within a class with a new function.
+---
+--- Also allows calling the original function, allowing you to add code to the beginning or end of existing functions.
+---
 --- `HookSystem.hook()` should always be called in `Mod:init()`. An example of how to hook a function is as follows:
 --- ```lua
 --- -- this code will hook 'Object:setPosition(x, y)', and will be run whenever that function is called
@@ -88,7 +90,8 @@ function HookSystem.hookScript(include)
 end
 
 ---
---- Returns a function that calls a new function, giving it an older function as an argument. \
+--- Returns a function that calls a new function, giving it an older function as an argument.
+---
 --- Essentially, it's a version of `HookSystem.hook()` that works with local functions.
 ---
 ---@generic T : function

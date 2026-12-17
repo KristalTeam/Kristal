@@ -1,5 +1,7 @@
---- The class that all World bullets in Kristal originate from. \
---- Generic bullets can be spawned into the world with `Game.world:spawnBullet(texture, x, y)` \
+--- The class that all World bullets in Kristal originate from.
+---
+--- Generic bullets can be spawned into the world with `Game.world:spawnBullet(texture, x, y)`
+---
 --- Files in `scripts/world/bullets` will also be loaded as world bullets and should Extend this class.
 --- Extension bullets can be spawned into the world with `Game.world:spawnBullet(id, ...)` - their `id` defaults to their filepath, starting from `scripts/world/bullets`. Additional arguments `...` are passed into the bullet type's init function.
 ---
@@ -81,7 +83,8 @@ function WorldBullet:getInvulnFrames()
     return self.inv_frames
 end
 
---- *(Override)* Called when the bullet hits the player's soul without invulnerability frames. \
+--- *(Override)* Called when the bullet hits the player's soul without invulnerability frames.
+---
 --- Not calling `super.onDamage()` here will stop the normal damage logic from occurring.
 ---@param soul OverworldSoul
 function WorldBullet:onDamage(soul)

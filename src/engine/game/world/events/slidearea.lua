@@ -1,5 +1,7 @@
---- SlideAreas cause the party to slide down them when entered. \
---- `SlideArea` is an [`Event`](lua://Event.init) - naming an object `slidearea` on an `objects` layer in a map creates this object. \
+--- SlideAreas cause the party to slide down them when entered.
+---
+--- `SlideArea` is an [`Event`](lua://Event.init) - naming an object `slidearea` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---@class SlideArea : Event
 ---

@@ -4,19 +4,20 @@ local GitFinder = {}
 
 local git_file = love.filesystem.getInfo(".git")
 
--- If true, the engine is cloned as a git repo, the otherwise if false.
+--- If true, the engine is cloned as a git repo, the otherwise if false.
 GitFinder.is_git_repo = git_file ~= nil
 
--- Whether probing the info of the repo simply with filesystem operations is possible.
---
--- If the engine is a submodule of another repo, this will be false.
--- In this case, the `.git` file will be plain text containing
--- `gitdir: path/to/true/git/folder`; it's likely not possible (considering LÖVE's sandbox)
--- and pointless to follow the semi-symlink.
+--- Whether probing the info of the repo simply with filesystem operations is possible.
+---
+--- If the engine is a submodule of another repo, this will be false.
+--- In this case, the `.git` file will be plain text containing
+--- `gitdir: path/to/true/git/folder`; it's likely not possible (considering LÖVE's sandbox)
+--- and pointless to follow the semi-symlink.
 GitFinder.is_probing_info_possible = GitFinder.is_git_repo and git_file.type == "directory"
 
--- Retrieves the engine's current commit (revision), if it was cloned as a Git repo. \
--- May fail if the engine is not a Git repo, the repo is broken, etc.
+--- Retrieves the engine's current commit (revision), if it was cloned as a Git repo.
+---
+--- May fail if the engine is not a Git repo, the repo is broken, etc.
 ---@return string? commit The SHA-1 hash for the current commit, or nil in case of failure
 function GitFinder:fetchCurrentCommit()
     if not GitFinder.is_probing_info_possible then return end
@@ -37,7 +38,7 @@ function GitFinder:fetchCurrentCommit()
     end
 end
 
--- Returns the first 7 characters of engine's current commit (revision).
+--- Returns the first 7 characters of engine's current commit (revision).
 ---@return string? commit nil in case of failure
 function GitFinder:fetchTrimmedCommit()
     if not GitFinder.is_probing_info_possible then return end
@@ -50,7 +51,7 @@ function GitFinder:fetchTrimmedCommit()
     end
 end
 
--- Performs a GET request to the GitHub API to retrieve the engine's current commit.
+--- Performs a GET request to the GitHub API to retrieve the engine's current commit.
 ---@param callback function The function to be called when the request is completed
 ---@return boolean success Whether the request was sent or not
 function GitFinder:fetchLatestCommit(callback)

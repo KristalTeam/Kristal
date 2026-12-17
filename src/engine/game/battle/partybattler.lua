@@ -1,5 +1,7 @@
---- `PartyBattler`s are a type of `Battler` that represent [`PartyMember`](lua://PartyMember.init)s when they are in battle. \
---- The set of `PartyBattler`s in the current battle are stored in [`Game.battle.party`](lua://Battle.party). \
+--- `PartyBattler`s are a type of `Battler` that represent [`PartyMember`](lua://PartyMember.init)s when they are in battle.
+---
+--- The set of `PartyBattler`s in the current battle are stored in [`Game.battle.party`](lua://Battle.party).
+---
 --- Unlike `EnemyBattler`, party members do not need to define a `PartyBattler` in a file as their PartyMember file defines everything necessary and is utilised by `PartyBattler`.
 ---
 ---@class PartyBattler : Battler
@@ -94,8 +96,9 @@ function PartyBattler:calculateDamage(amount)
     return math.max(amount, 1)
 end
 
---- Less complex damage calculation than [`PartyBattler:calculateDamage()`](lua://PartyBattler.calculateDamage) \
---- (unused?)
+--- A much less complex damage calculation than [`PartyBattler:calculateDamage()`](lua://PartyBattler.calculateDamage).
+---
+--- This is currently unused, but will be used in the future.
 ---@param amount number
 ---@return integer
 function PartyBattler:calculateDamageSimple(amount)

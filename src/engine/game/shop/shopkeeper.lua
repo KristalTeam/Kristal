@@ -1,4 +1,5 @@
---- An object that controls the visual representation of a Shopkeeper in a shop. \
+--- An object that controls the visual representation of a Shopkeeper in a shop.
+---
 --- The values for this object should be edited from within a Shop type as Shopkeepers do not have their own files.
 ---
 ---@class Shopkeeper : Object

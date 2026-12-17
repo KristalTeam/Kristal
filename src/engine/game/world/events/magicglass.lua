@@ -1,4 +1,5 @@
---- Magical glass are Overworld objects that appear only when stepped on. \
+--- Magical glass is an Overworld object that only appears when stepped on. It tiles both horizontally and vertically.
+---
 --- `MagicGlass` is an [`Event`](lua://Event.init) - naming an object `magicglass` on an `objects` layer in a map creates this object.
 ---@class MagicGlass : Event
 ---

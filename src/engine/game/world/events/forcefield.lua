@@ -1,5 +1,7 @@
---- Creates an electric forcefield that the player cannot pass through until a condition is met. \
---- `Forcefield` is an [`Event`](lua://Event.init) - naming an object `forcefield` on an `objects` layer in a map creates this object. \
+--- Creates an electric forcefield that the player cannot pass through until a condition is met.
+---
+--- `Forcefield` is an [`Event`](lua://Event.init) - naming an object `forcefield` on an `objects` layer in a map creates this object.
+---
 --- See this object's Fields for the configurable properties on this object.
 ---@class Forcefield : Event
 ---

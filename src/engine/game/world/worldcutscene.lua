@@ -1,4 +1,5 @@
---- The cutscene class for cutscenes playing in the world, their scripts should be located in `scripts/world/cutscenes`. \
+--- The cutscene class for cutscenes playing in the world, their scripts should be located in `scripts/world/cutscenes`.
+---
 --- These cutscene scripts will receive a WorldCutscene as their first argument.
 ---
 ---@class WorldCutscene : Cutscene
@@ -126,16 +127,19 @@ function WorldCutscene:getMarker(name)
     return self.world.map:getMarker(name)
 end
 
---- Unlocks the player's movement. \
---- Happens automatically at the end of cutscenes.
+--- Unlocks the player's movement.
+---
+--- This function is deprecated, and will be removed in the future. See [this page](https://kristal.cc/wiki/cutscenes#cutscene-abuse) for information on what to do in certain situations instead.
 ---@deprecated
 function WorldCutscene:enableMovement()
     Kristal.markDeprecated(2, "WorldCutscene:enableMovement", "method", "noreplacement")
     Game.lock_movement = false
 end
 
---- Locks the player's movement. \
---- Happens automatically at the start of cutscenes.
+--- Locks the player's movement, if not already locked.
+---
+--- This function is deprecated, and will be removed in the future. See [this page](https://kristal.cc/wiki/cutscenes#cutscene-abuse) for information on what to do in certain situations instead.
+---@deprecated
 function WorldCutscene:disableMovement()
     Game.lock_movement = true
 end
@@ -176,7 +180,8 @@ function WorldCutscene:alignFollowers(facing, x, y, dist)
     self.world.player:alignFollowers(facing, x, y, dist)
 end
 
---- Adds all followers' current positions to their movement history. \
+--- Adds all followers' current positions to their movement history.
+---
 --- If followers are added or moved by the cutscene, call this at the end to prevent them from warping.
 function WorldCutscene:interpolateFollowers()
     self.world.player:interpolateFollowers()
@@ -627,7 +632,7 @@ end
 ---@overload fun(self: WorldCutscene, map: string, ...: any) : finished: fun(): boolean
 ---@param ... any   Additional arguments that will be passed into World:loadMap()
 ---@see World.loadMap for the arguments to pass into World:loadMap().
----@return fun() : boolean finished A function that returns true once the map transition has finished. \
+---@return fun() : boolean finished A function that returns true once the map transition has finished.
 function WorldCutscene:mapTransition(...)
     self.world:mapTransition(...)
     return function() return self.world.state ~= "FADING" end
@@ -707,7 +712,9 @@ end
 -- up in these functions.
 
 local function waitForTextbox(self) return not self.textbox or self.textbox:isDone() end
---- Creates a new textbox and starts typing the given `text` into it. \
+
+--- Creates a new textbox and starts typing the given `text` into it.
+---
 --- Will pause the cutscene until the textbox is closed, unless otherwise specified via `options`.
 ---@overload fun(self: WorldCutscene, text: string|string[], options: table?) : (finished:(fun():boolean), textbox: Textbox?)
 ---@overload fun(self: WorldCutscene, text: string|string[], portrait: string?, options: table?) : (finished:(fun():boolean), textbox: Textbox?)
@@ -1018,7 +1025,8 @@ function WorldCutscene:textChoicer(text, choices, portrait, actor, options)
     end
 end
 
---- Starts an encounter within the current cutscene. \
+--- Starts an encounter within the current cutscene.
+---
 --- The cutscene will resume at the end of the encounter, once the transition out from battle is complete.
 ---@param encounter     Encounter|string    The encounter id or instance to use for this battle.
 ---@param transition?   boolean|string      Whether to start in the transition state (Defaults to `true`). As a string, represents the state to start the battle in.

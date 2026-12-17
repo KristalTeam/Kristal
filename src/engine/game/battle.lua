@@ -1,4 +1,5 @@
---- The `Battle` Object manages everything related to battles in Kristal. \
+--- The `Battle` Object manages everything related to battles in Kristal.
+---
 --- A globally available reference to the in-use `Battle` instance is stored in [`Game.battle`](lua://Game.battle).
 ---
 ---@class Battle : Object
@@ -1174,7 +1175,8 @@ function Battle:registerXAction(party, name, description, tp)
     table.insert(self.xactions, act)
 end
 
---- A simple redirect to the Encounter's [`getInitialEncounterText`](lua://Encounter.getInitialEncounterText). \
+--- A simple redirect to the Encounter's [`getInitialEncounterText`](lua://Encounter.getInitialEncounterText).
+---
 --- Here for encapsulation and hooking, if you need more complex behavior.
 ---@return string|string[] text # If a table, you should use [next] to advance the text
 ---@return string? portrait # The portrait to show
@@ -1183,7 +1185,8 @@ function Battle:getInitialEncounterText()
     return self.encounter:getInitialEncounterText()
 end
 
---- A simple redirect to the Encounter's [`getEncounterText`](lua://Encounter.getEncounterText). \
+--- A simple redirect to the Encounter's [`getEncounterText`](lua://Encounter.getEncounterText).
+---
 --- Here for encapsulation and hooking, if you need more complex behavior.
 ---@return string|string[] text # If a table, you should use [next] to advance the text
 ---@return string? portrait # The portrait to show
@@ -1743,7 +1746,8 @@ function Battle:endActionAnimation(battler, action, callback)
     end
 end
 
---- Turns a party member's turn from an ACT into a SPELL cast \
+--- Turns a party member's turn from an ACT into a SPELL cast.
+---
 --- *Should be called from inside [`EnemyBattler:onAct()`](lua://EnemyBattler.onAct)*
 ---@param spell     string|Spell        The name of the spell that should be casted by `user`
 ---@param battler   Battler             The battler that initiates the ACT
@@ -2762,7 +2766,8 @@ function Battle:hasCutscene()
     return self.cutscene and not self.cutscene.ended
 end
 
---- Starts a cutscene in battle \
+--- Starts a cutscene in battle
+---
 --- *When setting a cutscene during the `ACTIONS` state, see [`Battle:startActCutscene()](lua://Battle.startActCutscene) instead*
 ---@overload fun(self: Battle, id: string, ...)
 ---@overload fun(self: World, func: BattleCutsceneFunc, ...)
@@ -2787,7 +2792,7 @@ function Battle:startCutscene(group, id, ...)
     return self.cutscene
 end
 
---- Starts a cutscene in battle where the cutscene receives the the currently ACTing character and the ACT's target as additional arguments \
+--- Starts a cutscene in battle where the cutscene receives the the currently ACTing character and the ACT's target as additional arguments.
 ---@overload fun(self: Battle, id: string, dont_finish?: boolean)
 ---@param group         string  The name of the group the cutscene is a part of
 ---@param id            string  The id of the cutscene
