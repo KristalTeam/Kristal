@@ -1076,6 +1076,10 @@ function Kristal.setState(state, ...)
     end
 
     if type(state) == "string" then
+        if Kristal.States[state] == nil then
+            error("Attempt to set unknown state '" .. state .. "'")
+        end
+
         Kristal.CurrentState = Kristal.States[state]
     else
         Kristal.CurrentState = state
@@ -1109,6 +1113,10 @@ function Kristal.pushState(state, ...)
     table.insert(Kristal.StateStack, previous)
 
     if type(state) == "string" then
+        if Kristal.States[state] == nil then
+            error("Attempt to push unknown state '" .. state .. "'")
+        end
+
         Kristal.CurrentState = Kristal.States[state]
     else
         Kristal.CurrentState = state
