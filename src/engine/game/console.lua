@@ -740,8 +740,16 @@ function Console:error(str)
     self:push(self:parseLegacyFormatting("[color:red][ERROR] " .. tostring(str)))
 end
 
-function Console:stripError(str)
-    return string.match(str, '.+:%d+: (.+)')
+function Console:stripError(msg)
+    if type(msg) == "table" then
+        if msg.critical then
+            return msg.critical
+        elseif msg.msg then
+            return msg.msg
+        end
+    end
+
+    return string.match(msg, '.+:%d+: (.+)')
 end
 
 function Console:run(str)

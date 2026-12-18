@@ -79,11 +79,19 @@ function HookSystem.hookScript(include)
         if not r then
             error({
                 included = include,
-                msg = "Failed to include " .. include
+                msg = string.format("Failed to include \"%s\" in hook, class not found", include)
             })
         end
         include = r
     end
+
+    if not include then
+        error({
+            included = include,
+            msg = "Failed to include class in hook, provided class is nil"
+        })
+    end
+
     local super = { super = include.__super }
     local class = setmetatable({ __hookscript_super = super, __hookscript_class = include }, HookSystem.HOOKSCRIPT_MT)
     return class, super
