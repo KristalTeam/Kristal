@@ -849,6 +849,8 @@ function Kristal.errorHandler(msg, trace_level)
     end
     local show_libraries = false
 
+    local is_macos = love.system and love.system.getOS() == "OS X"
+
     local function draw()
         local pos = 32
         local ypos = pos
@@ -966,7 +968,11 @@ function Kristal.errorHandler(msg, trace_level)
         end
         if not critical then
             Draw.setColor(copy_color)
-            love.graphics.print("Press CTRL+C to copy traceback to clipboard", 8, window_height - 20)
+            if is_macos then
+                love.graphics.print("Press CMD+C or CTRL+C to copy traceback to clipboard", 8, window_height - 20)
+            else
+                love.graphics.print("Press CTRL+C to copy traceback to clipboard", 8, window_height - 20)
+            end
         end
 
         if show_libraries then
@@ -1005,7 +1011,7 @@ function Kristal.errorHandler(msg, trace_level)
                 end
             elseif e == "keypressed" and a == "r" and love.keyboard.isDown("lctrl", "rctrl") and love.keyboard.isDown("lalt", "ralt") and love.keyboard.isDown("lshift", "rshift") then
                 return "restart"
-            elseif e == "keypressed" and a == "c" and love.keyboard.isDown("lctrl", "rctrl") and not critical then
+            elseif e == "keypressed" and a == "c" and (love.keyboard.isDown("lctrl", "rctrl") or (is_macos and love.keyboard.isDown("lgui", "rgui"))) and not critical then
                 copyToClipboard()
             elseif e == "touchpressed" then
                 local name = love.window.getTitle()
