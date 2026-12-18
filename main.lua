@@ -426,8 +426,9 @@ function love.run()
     local function mainLoop()
         local frame_skip = Kristal and Kristal.Config and Kristal.Config["frameSkip"]
 
-        if FRAMERATE > 0 and not FAST_FORWARD then
-            local tick_rate = 1 / FRAMERATE
+        if FRAMERATE > 0 and (not FAST_FORWARD or FAST_FORWARD_SPEED > 0) then
+            local target_fps = FAST_FORWARD and (FRAMERATE * FAST_FORWARD_SPEED) or FRAMERATE
+            local tick_rate = 1 / target_fps
 
             local dt = love.timer.step()
             accumulator = accumulator + dt
@@ -447,9 +448,11 @@ function love.run()
 
             if update then
                 FPS_COUNTER = FPS_COUNTER + 1
-                local update_dt = tick_rate
+                local base_tick_rate = 1 / FRAMERATE
+                local update_dt = base_tick_rate
                 if frame_skip then
-                    update_dt = math.min(math.max(dt, tick_rate), 1 / 20) -- Limit dt to at least 20fps if frameSkip is enabled to avoid huge breakage
+                    local scaled_dt = FAST_FORWARD and (dt * FAST_FORWARD_SPEED) or dt
+                    update_dt = math.min(math.max(scaled_dt, base_tick_rate), 1 / 20) -- Limit dt to at least 20fps if frameSkip is enabled to avoid huge breakage
                 end
                 local ret = doUpdate(update_dt)
                 if ret then return ret end

@@ -356,12 +356,17 @@ function Kristal.drawBorders()
 end
 
 function love.update(dt)
-    BASE_DT = dt
     if FAST_FORWARD then
         CURRENT_SPEED_MULT = FAST_FORWARD_SPEED
-        dt = dt * FAST_FORWARD_SPEED
+        if FRAMERATE > 0 and FAST_FORWARD_SPEED > 0 then
+            BASE_DT = dt / FAST_FORWARD_SPEED
+        else
+            BASE_DT = dt
+            dt = dt * FAST_FORWARD_SPEED
+        end
     else
         CURRENT_SPEED_MULT = 1
+        BASE_DT = dt
     end
     DT = dt
     DTMULT = dt * 30
