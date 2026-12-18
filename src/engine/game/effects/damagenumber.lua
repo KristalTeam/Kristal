@@ -44,6 +44,7 @@ function DamageNumber:init(type, arg, x, y, color, delay)
     self.kill_others = false
     self.kill_condition = nil
     self.kill_condition_succeed = false
+    self.killed_by_others = true
 end
 
 function DamageNumber:setDisplay(type, arg, color)
@@ -91,7 +92,7 @@ function DamageNumber:onAdd(parent)
     for _, v in ipairs(parent.children) do
         if isClass(v) and v:includes(DamageNumber) then
             if self.kill_others then
-                if (v.timer >= 1) then
+                if (v.timer >= 1) and (v.killed_by_others) then
                     v.killing = true
                 end
             else

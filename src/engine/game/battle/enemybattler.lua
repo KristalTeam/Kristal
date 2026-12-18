@@ -556,6 +556,7 @@ function EnemyBattler:addTemporaryMercy(amount, play_sound, clamp, kill_conditio
                 self.temporary_mercy_percent = self:statusMessage("msg", "miss", COLORS.white)
                 self.temporary_mercy_percent.kill_condition = kill_condition
                 self.temporary_mercy_percent.kill_others = true
+                self.temporary_mercy_percent.killed_by_others = false
             else
                 self.temporary_mercy_percent:setDisplay("msg", "miss", COLORS.white)
             end
@@ -564,6 +565,7 @@ function EnemyBattler:addTemporaryMercy(amount, play_sound, clamp, kill_conditio
                 self.temporary_mercy_percent = self:statusMessage("mercy", self.temporary_mercy, self.temporary_mercy == 100 and COLORS.lime or COLORS.white)
                 self.temporary_mercy_percent.kill_condition = kill_condition
                 self.temporary_mercy_percent.kill_others = true
+                self.temporary_mercy_percent.killed_by_others = false
 
                 -- Only play the mercyadd sound when the DamageNumber is first shown
                 if play_sound ~= false then
