@@ -32,6 +32,8 @@ function Console:init()
 
     self.history_index = 0
 
+    self.last_traceback = nil
+
     self:close()
 
     self.env = self:createEnv()
@@ -117,7 +119,7 @@ function Console:createEnv()
     end
 
     function env.stack()
-        self.logger:warn(debug.traceback())
+        self.logger:warn(self.last_traceback or debug.traceback())
     end
 
     function env.move(amt)
@@ -747,9 +749,10 @@ function Console:stripError(msg)
         elseif msg.msg then
             return msg.msg
         end
+        return TableUtils.dump(msg)
     end
 
-    return string.match(msg, '.+:%d+: (.+)')
+    return string.match(tostring(msg), '.+:%d+: (.+)') or tostring(msg)
 end
 
 function Console:run(str)
@@ -783,10 +786,21 @@ function Console:run(str)
     if StringUtils.startsWith(run_string, "=") then
         run_string = "print(" .. StringUtils.sub(run_string, 2) .. ")"
     end
-    local status, err = pcall(function() self:unsafeRun(run_string) end)
+    local status, err = xpcall(function() self:unsafeRun(run_string) end, function(msg)
+        if type(msg) == "table" then
+            if msg.critical then
+                msg = msg.critical
+            elseif msg.msg then
+                msg = msg.msg
+            else
+                msg = TableUtils.dump(msg)
+            end
+        end
+        return debug.traceback(tostring(msg), 2)
+    end)
     if (not status) and err then
-        self.logger:error(self:stripError(err))
-        print(err)
+        self.last_traceback = err
+        self.logger:error(err)
     end
 end
 
