@@ -17,7 +17,7 @@ function OverworldSoul:init(x, y)
 
     self.layer = WORLD_LAYERS["soul"]
 
-    self.sprite = Sprite("player/heart_dodge")
+    self.sprite = Sprite("player/heart_overworld")
     self.sprite:setOrigin(0.5, 0.5)
     self.sprite.alpha = 0 -- ??????
     self.sprite.inherit_color = true
@@ -92,12 +92,6 @@ function OverworldSoul:update()
 end
 
 function OverworldSoul:draw()
-    if DEBUG_RENDER then
-        if not Game.world.player or Game.world.player.state ~= "CLIMB" then
-            self.collider:draw(1, 0, 0, 0.5)
-        end
-    end
-
     local sx, sy = Game.world:screenToLocalPos()
     local main_chara = Game:getSoulPartyMember()
     local soul_chara = Game.world:getSoulPartyCharacter()
@@ -108,7 +102,14 @@ function OverworldSoul:draw()
     if Game.world.player then
         love.graphics.translate(MathUtils.lerp(sx - self.x, 0, self.alpha), MathUtils.lerp(sy - self.y, 0, self.alpha))
     end
+
     super.draw(self)
+
+    if DEBUG_RENDER then
+        if not Game.world.player or Game.world.player.state ~= "CLIMB" then
+            self.collider:draw(1, 0, 0, 0.5)
+        end
+    end
 end
 
 return OverworldSoul
