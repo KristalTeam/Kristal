@@ -44,7 +44,7 @@
 local Recruit = Class()
 
 function Recruit:init()
-    self.name = "Test Recruit"
+    self.name = "Known Quantity"
 
     self.recruit_amount = 1
 
@@ -52,7 +52,7 @@ function Recruit:init()
 
     -- Selection Display
 
-    self.description = "No description"
+    self.description = "It is known."
     self.chapter = 0
     self.level = 0
     self.attack = 0
