@@ -101,7 +101,6 @@ function MainMenuCredits:generateContributorPages()
         "skarph",
         "SuperOfSrb2",
         "SweetSylveon",
-        "TFLTV",
         "TheSkerch",
         "Verozity",
         "WIL-TZY",
