@@ -158,6 +158,13 @@ function Music:tell()
     return self.source:tell()
 end
 
+function Music:getDuration()
+    if not self.source then
+        return 0
+    end
+    return self.source:getDuration()
+end
+
 function Music:stop()
     self.fade_speed = 0
     if self.source then
