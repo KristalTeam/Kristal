@@ -45,15 +45,19 @@ function Spell:init()
     self.tags = {}
 end
 
+---@param chara PartyMember
 ---@return string
-function Spell:getName() return self.name end
+function Spell:getName(chara) return self.name end
+---@param chara PartyMember
 ---@return string
-function Spell:getCastName() return self.cast_name or self:getName():upper() end
+function Spell:getCastName(chara) return self.cast_name or self:getName(chara):upper() end
 
+---@param chara PartyMember
 ---@return string
-function Spell:getDescription() return self.description end
+function Spell:getDescription(chara) return self.description end
+---@param chara PartyMember
 ---@return string
-function Spell:getBattleDescription() return self.effect end
+function Spell:getBattleDescription(chara) return self.effect end
 
 --- Gets the TP required to cast this spell
 ---@param chara PartyMember The `PartyMember` that is casting the spell
@@ -73,8 +77,9 @@ end
 function Spell:isUsable(chara) return self.usable end
 
 --- Gets the target of this spell
+---@param chara PartyMember
 ---@return string
-function Spell:getTarget() return self.target end
+function Spell:getTarget(chara) return self.target end
 
 --- *(Override)* Gets whether the spell can be cast in the world.
 ---
@@ -102,18 +107,20 @@ end
 ---@param target Battler[]|EnemyBattler|PartyBattler|EnemyBattler[]|PartyBattler[]
 ---@return string
 function Spell:getCastMessage(user, target)
-    return "* " .. user.chara:getName() .. " cast " .. self:getCastName() .. "!"
+    return "* " .. user.chara:getName() .. " cast " .. self:getCastName(user.chara) .. "!"
 end
 
 --- *(Override)* Gets the animation that is set when this spell is cast in battle
+---@param user PartyBattler
 ---@return string
-function Spell:getCastAnimation()
+function Spell:getCastAnimation(user)
     return self.cast_anim or "battle/spell"
 end
 
 --- *(Override)* Gets the animation that is set when this spell is selected in battle
+---@param user PartyBattler
 ---@return string
-function Spell:getSelectAnimation()
+function Spell:getSelectAnimation(user)
     return self.select_anim or "battle/spell_ready"
 end
 
@@ -134,7 +141,7 @@ end
 ---@param target Battler[]|EnemyBattler|PartyBattler|EnemyBattler[]|PartyBattler[]
 function Spell:onStart(user, target)
     Game.battle:battleText(self:getCastMessage(user, target))
-    user:setAnimation(self:getCastAnimation(), function()
+    user:setAnimation(self:getCastAnimation(user), function()
         Game.battle:clearActionIcon(user)
         local result = self:onCast(user, target)
         if result or result == nil then

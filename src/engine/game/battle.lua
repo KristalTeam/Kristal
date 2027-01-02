@@ -1770,13 +1770,13 @@ function Battle:powerAct(spell, battler, user, target)
     }
 
     if target == nil then
-        if spell:getTarget() == "ally" then
+        if spell:getTarget(user_battler.chara) == "ally" then
             target = user_battler
-        elseif spell:getTarget() == "party" then
+        elseif spell:getTarget(user_battler.chara) == "party" then
             target = self.party
-        elseif spell:getTarget() == "enemy" then
+        elseif spell:getTarget(user_battler.chara) == "enemy" then
             target = self:getActiveEnemies()[1]
-        elseif spell:getTarget() == "enemies" then
+        elseif spell:getTarget(user_battler.chara) == "enemies" then
             target = self:getActiveEnemies()
         end
     end
@@ -1978,7 +1978,7 @@ function Battle:commitSingleAction(action)
 
     local anim = action.action:lower()
     if action.action == "SPELL" and action.data then
-        anim = action.data:getSelectAnimation()
+        anim = action.data:getSelectAnimation(battler)
         local result = action.data:onSelect(battler, action.target)
         if result ~= false then
             if action.tp ~= nil then
@@ -3457,25 +3457,25 @@ function Battle:addSpellMenuItems(battler)
         end
 
         Game.battle:addMenuItem({
-            ["name"] = spell:getName(),
+            ["name"] = spell:getName(battler.chara),
             ["tp"] = spell:getTPCost(battler.chara),
             ["unusable"] = not spell:isUsable(battler.chara),
-            ["description"] = spell:getBattleDescription(),
+            ["description"] = spell:getBattleDescription(battler.chara),
             ["party"] = spell.party,
             ["color"] = color,
             ["data"] = spell,
             ["callback"] = function(menu_item)
                 Game.battle.selected_spell = menu_item
 
-                if not spell:getTarget() or spell:getTarget() == "none" then
+                if not spell:getTarget(battler.chara) or spell:getTarget(battler.chara) == "none" then
                     Game.battle:pushAction("SPELL", nil, menu_item)
-                elseif spell:getTarget() == "ally" then
+                elseif spell:getTarget(battler.chara) == "ally" then
                     Game.battle:setState("PARTYSELECT", "SPELL")
-                elseif spell:getTarget() == "enemy" then
+                elseif spell:getTarget(battler.chara) == "enemy" then
                     Game.battle:setState("ENEMYSELECT", "SPELL")
-                elseif spell:getTarget() == "party" then
+                elseif spell:getTarget(battler.chara) == "party" then
                     Game.battle:pushAction("SPELL", Game.battle.party, menu_item)
-                elseif spell:getTarget() == "enemies" then
+                elseif spell:getTarget(battler.chara) == "enemies" then
                     Game.battle:pushAction("SPELL", Game.battle:getActiveEnemies(), menu_item)
                 end
             end
