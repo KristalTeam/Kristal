@@ -80,17 +80,29 @@ local loaders = {
             path = zip_id
             love.filesystem.mount(mounted_path, full_path)
         end
-        if love.filesystem.getInfo(full_path .. "/mod.json") then
-            local ok, mod = pcall(json.decode, love.filesystem.read(full_path .. "/mod.json"))
+
+        local has_project_json = love.filesystem.getInfo(full_path .. "/project.json")
+        local has_mod_json = love.filesystem.getInfo(full_path .. "/mod.json")
+
+        if has_project_json or has_mod_json then
+            local ok, mod
+
+            if has_project_json then
+                ok, mod = pcall(json.decode, love.filesystem.read(full_path .. "/project.json"))
+            else
+                ok, mod = pcall(json.decode, love.filesystem.read(full_path .. "/mod.json"))
+            end
 
             if not ok then
+                local filename = has_project_json and "project.json" or "mod.json"
+
                 table.insert(data.failed_mods, {
                     path = path,
                     error = mod,
-                    file = "mod.json"
+                    file = filename
                 })
 
-                out_channel:push({ status = "warning", message = "Project \"" .. path .. "\" has an invalid mod.json!" })
+                out_channel:push({ status = "warning", message = "Project \"" .. path .. "\" has an invalid " .. filename .. "!" })
                 return
             end
 

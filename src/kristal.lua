@@ -1471,7 +1471,7 @@ end
 ---@param after?     function The function to call after assets have been loaded.
 ---@return boolean   success  Whether the project was loaded successfully.
 function Kristal.loadMod(id, save_id, save_name, after)
-    -- Get the project data (loaded from mod.json)
+    -- Get the project data (loaded from project.json)
     local mod = Kristal.Mods.getAndLoadMod(id)
 
     -- No project found; nothing to load
@@ -1482,11 +1482,13 @@ function Kristal.loadMod(id, save_id, save_name, after)
     -- with Mod.info referencing the project data (from the .json)
     Mod = Mod or { info = mod, libs = {} }
 
-    -- Check for mod.lua
-    if mod.script_chunks["mod"] then
-        -- Execute mod.lua
-        local result = mod.script_chunks["mod"]()
-        -- If mod.lua returns a table, use that as the global Mod table (optional)
+    -- Check for project.lua OR mod.lua
+    local use_chunk = mod.script_chunks["project"] or mod.script_chunks["mod"]
+
+    if use_chunk ~= nil then
+        -- Execute project.lua
+        local result = use_chunk()
+        -- If project.lua returns a table, use that as the global Mod table (optional)
         if type(result) == "table" then
             Mod = result
             if not Mod.info then
@@ -1553,7 +1555,7 @@ end
 ---@param asset_paths? string|table The specific asset paths to load.
 ---@param after        function     The function to call after assets have been loaded.
 function Kristal.loadModAssets(id, asset_type, asset_paths, after)
-    -- Get the project data (loaded from mod.json)
+    -- Get the project data (loaded from project.json)
     local mod = Kristal.Mods.getAndLoadMod(id)
 
     -- No project found; nothing to load
@@ -1622,7 +1624,7 @@ end
 ---@param id string        The id of the project to pre-initialize.
 ---@return boolean success Whether the project should use default handling to enter the game.
 function Kristal.preInitMod(id)
-    -- Get the project data (loaded from mod.json)
+    -- Get the project data (loaded from project.json)
     local mod = Kristal.Mods.getAndLoadMod(id)
 
     -- No project found; nothing to load
@@ -2151,14 +2153,14 @@ function Kristal.modGet(key)
     end
 end
 
---- Gets a value from the current project's `mod.json`.
+--- Gets a value from the current project's `project.json`.
 ---@param key string The key of the value to get.
 ---@return any value The value at the key, or `nil` if it doesn't exist.
 function Kristal.getModOption(key)
     return Mod and Mod.info and Mod.info[key]
 end
 
---- Gets a library config option, defined in either `lib.json` or modified by the `mod.json`.
+--- Gets a library config option, defined in either `lib.json` or modified by the `project.json`.
 ---
 --- Default values can be defined inside your library's `lib.json`:
 --- ```json
@@ -2166,7 +2168,7 @@ end
 ---    "option": "value"
 --- }
 --- ```
---- These can then be overridden inside a `mod.json` like so:
+--- These can then be overridden inside a `project.json` like so:
 --- ```json
 --- "config": {
 ---    "your_library_id": {

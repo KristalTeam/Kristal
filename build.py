@@ -148,6 +148,7 @@ ignorefiles = [
     ".vscode",
     "docs",
     "lib",
+    "mods",
     "build",
     "output"
 ]
@@ -292,8 +293,8 @@ except FileExistsError:
 
 shutil.copytree(os.path.join(kristal_path, "projects", "example", "assets"), os.path.join(build_path, "example", "assets"))
 shutil.copytree(os.path.join(kristal_path, "projects", "example", "scripts"), os.path.join(build_path, "example", "scripts"))
-shutil.copy(os.path.join(kristal_path, "projects", "example", "mod.json"), os.path.join(build_path, "example", "mod.json"))
-shutil.copy(os.path.join(kristal_path, "projects", "example", "mod.lua"), os.path.join(build_path, "example", "mod.lua"))
+shutil.copy(os.path.join(kristal_path, "projects", "example", "project.json"), os.path.join(build_path, "example", "project.json"))
+shutil.copy(os.path.join(kristal_path, "projects", "example", "project.lua"), os.path.join(build_path, "example", "project.lua"))
 shutil.copy(os.path.join(kristal_path, "projects", "example", "example.tiled-project"), os.path.join(build_path, "example", "example.tiled-project"))
 
 shutil.make_archive(os.path.join(output_path, "example-project"), 'zip', os.path.join(build_path, "example"))

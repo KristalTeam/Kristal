@@ -44,7 +44,7 @@ function MainMenuModError:draw()
     local liberrors = 0
 
     for k, v in pairs(failed_mods) do
-        if v.file == "mod.json" then
+        if v.file == "project.json" then
             moderrors = moderrors + 1
         elseif v.file == "lib.json" then
             liberrors = liberrors + 1
@@ -54,12 +54,12 @@ function MainMenuModError:draw()
     local y = 128
 
     if moderrors > 0 then
-        Draw.printShadow({"The following projects have invalid ", {196, 196, 196}, "mod.json", {255, 255, 255}, " files:"}, -1, y, 2, "center", 640)
+        Draw.printShadow({"The following projects have invalid ", {196, 196, 196}, "project.json", {255, 255, 255}, " files:"}, -1, y, 2, "center", 640)
 
         y = y + 64
 
         for k,v in pairs(failed_mods) do
-            if v.file == "mod.json" then
+            if v.file == "project.json" then
                 Draw.printShadow({{255, 127, 127}, v.path}, -1, y, 2, "center", 640)
                 y = y + 32
             end

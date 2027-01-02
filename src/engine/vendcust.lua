@@ -2,7 +2,7 @@
 -- (an awful name that doesn't even fit, I know...)
 -- See also /conf.lua
 
---- The ID of the "target mod" (found in mod.json).
+--- The ID of the "target mod" (found in project.json).
 ---
 --- If set, the start menu is modified to direct the player to start/load a game
 --- of the designated mod, instead of letting them choose which mod to play.

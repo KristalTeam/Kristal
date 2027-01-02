@@ -385,12 +385,12 @@ function MainMenuModCreate:createMod()
     for i, file in ipairs(files) do
         local src = "project_template/" .. file
         local dst = dir .. file
-        dst = dst:gsub("modid", id)
+        dst = dst:gsub("projectid", id)
         local info = love.filesystem.getInfo(src)
         if info then
             if info.type == "file" then
-                if file == "mod.json" then
-                    -- Special handling in case we're mod.json
+                if file == "project.json" then
+                    -- Special handling in case we're project.json
                     local data = love.filesystem.read("string", src) --[[@as string]]
                     data = StringUtils.format(data, formatting_dict)
 
