@@ -20,6 +20,7 @@
 ---@field element           string          The element of this recruit, shown on its details page
 ---@field like              string          The dislike of this recruit, shown on its details page
 ---@field dislike           string          The like of this recruit, shown on its details page
+---@field wish              string          The wish of this recruit, shown on its details page
 ---
 ---@field box_gradient_color    table           The color used for drawing the box gradient
 ---
@@ -60,6 +61,7 @@ function Recruit:init()
     self.element = "UNSET"
     self.like = "Undefined"
     self.dislike = "Undefined"
+    self.wish = "Undefined"
 
     self.box_gradient_color = { 1, 1, 1, 1 }
 
@@ -98,6 +100,7 @@ function Recruit:getDefense() return self.defense end
 function Recruit:getElement() return self.element end
 function Recruit:getLike() return self.like end
 function Recruit:getDislike() return self.dislike end
+function Recruit:getWish() return self.wish end
 
 function Recruit:getBoxGradientColor() return self.box_gradient_color end
 function Recruit:getBoxSprite() return self.box_sprite end
