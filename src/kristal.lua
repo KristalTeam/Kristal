@@ -1687,7 +1687,11 @@ function Kristal.resetWindow()
         properties
     )
 
-    -- Force text to redraw, since resetWindow destroys their canvases.
+    Kristal.forceRedrawStages()
+end
+
+function Kristal.forceRedrawStages()
+    -- Force text to redraw, since updateMode destroys their canvases.
     -- TODO: not this...
 
     local stages = { Kristal.Stage, Kristal.States["Testing"].stage, Game.stage, MainMenu.stage }
@@ -1737,6 +1741,8 @@ function Kristal.setFullscreen(toggled)
             fullscreen = toggled
         }
     )
+
+    Kristal.forceRedrawStages()
 end
 
 function Kristal.toggleFullscreen()
