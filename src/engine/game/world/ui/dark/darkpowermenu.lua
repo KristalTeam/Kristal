@@ -82,7 +82,7 @@ function DarkPowerMenu:updateDescription()
         Game.world.menu:setDescription("", false)
     elseif self.state == "SPELLS" then
         local spell = self:getSpells()[self.selected_spell]
-        Game.world.menu:setDescription(spell and spell:getDescription() or "", true)
+        Game.world.menu:setDescription(spell and spell:getDescription(self.party:getSelected()) or "", true)
     end
 end
 
@@ -134,16 +134,15 @@ function DarkPowerMenu:update()
         end
         if Input.pressed("confirm") then
             local spell = self:getSpells()[self.selected_spell]
+            local user = self.party:getSelected()
             if self:canCast(spell) then
                 self.state = "USE"
-                if spell:getTarget() == "ally" or spell:getTarget() == "party" then
+                if spell:getTarget(user) == "ally" or spell:getTarget(user) == "party" then
 
-                    local target_type = spell:getTarget() == "ally" and "SINGLE" or "ALL"
+                    local target_type = spell:getTarget(user) == "ally" and "SINGLE" or "ALL"
 
                     self:selectParty(target_type, spell)
                 else
-                    local user = self.party:getSelected()
-
                     Game:removeTension(spell:getTPCost(user))
                     spell:onWorldCast(user)
                     self.state = "SPELLS"
@@ -294,7 +293,7 @@ function DarkPowerMenu:drawSpells()
             Draw.setColor(1, 1, 1)
         end
         love.graphics.print(spell:getPowerMenuTPDisplay(self.party:getSelected()), tp_x, tp_y + (offset * 25))
-        love.graphics.print(spell:getName(), name_x, name_y + (offset * 25))
+        love.graphics.print(spell:getName(self.party:getSelected()), name_x, name_y + (offset * 25))
     end
 
     -- Draw scroll arrows if needed
