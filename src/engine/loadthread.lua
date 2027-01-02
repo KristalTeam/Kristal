@@ -54,7 +54,7 @@ function resetData()
     }
 
     path_loaded = {
-        ["mods"] = {},
+        ["projects"] = {},
 
         ["sprites"] = {},
         ["fonts"] = {},
@@ -72,20 +72,16 @@ local loaders = {
 
     -- Mod Loader
 
-    ["mods"] = { "mods", function(base_dir, path, full_path)
+    ["projects"] = { "projects", function(base_dir, path, full_path)
         local zip_id = checkExtension(path, "zip")
         if zip_id then
             local mounted_path = full_path
-            full_path = combinePath(base_dir, "mods", zip_id)
+            full_path = combinePath(base_dir, "projects", zip_id)
             path = zip_id
             love.filesystem.mount(mounted_path, full_path)
         end
         if love.filesystem.getInfo(full_path .. "/mod.json") then
             local ok, mod = pcall(json.decode, love.filesystem.read(full_path .. "/mod.json"))
-
-            if love.filesystem.getInfo(full_path .. "/_GENERATED_FROM_MOD_TEMPLATE") then
-                full_path = "mod_template"
-            end
 
             if not ok then
                 table.insert(data.failed_mods, {
@@ -374,7 +370,7 @@ function loadPath(baseDir, loader, path, pre)
     local full_path = combinePath(baseDir, loaders[loader][1], path)
     local info = love.filesystem.getInfo(full_path)
     if info then
-        if info.type == "directory" and (loader ~= "mods" or path == "") then
+        if info.type == "directory" and (loader ~= "projects" or path == "") then
             local files = love.filesystem.getDirectoryItems(full_path)
             for _, file in ipairs(files) do
                 if not pre or pre == "" or file:sub(1, #pre) == pre then
@@ -414,7 +410,7 @@ while true do
         if loader == "all" then
             for k, _ in pairs(loaders) do
                 -- dont load mods when we load with "all"
-                if k ~= "mods" then
+                if k ~= "projects" then
                     for _, path in ipairs(paths) do
                         loadPath(baseDir, k, path)
                     end

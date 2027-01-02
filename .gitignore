@@ -2,7 +2,8 @@
 .DS_Store
 
 mods/*
-!mods/example/
+projects/*
+!projects/example/
 
 build/
 output/

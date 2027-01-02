@@ -16,8 +16,9 @@
             "/docs/",
             "/lib/",
             "/luadoc_meta/.buildDocs.lua",
-            "/mod_template/",
             "/mods/",
+            "/project_template/",
+            "/projects/",
             "/output/",
 
             "/conf.lua"

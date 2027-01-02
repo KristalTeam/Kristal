@@ -164,8 +164,11 @@ function love.load(args)
         "assets/sprites/kristal/mouse.png")
 
     -- setup structure
-    love.filesystem.createDirectory("mods")
+    love.filesystem.createDirectory("projects")
     love.filesystem.createDirectory("saves")
+
+    -- load the legacy projects folder (named "mods")
+    love.filesystem.mount("mods", "projects")
 
     -- default registry
     Registry.initialize()
@@ -1317,7 +1320,7 @@ function Kristal.returnToMenu()
     end
 
     -- Reload projects and return to memu
-    Kristal.loadAssets("", "mods", "", function()
+    Kristal.loadAssets("", "projects", "", function()
         Kristal.setDesiredWindowTitleAndIcon()
         Kristal.setState(MainMenu)
     end)
@@ -1372,7 +1375,7 @@ function Kristal.quickReload(mode)
     end
 
     -- Reload projects
-    Kristal.loadAssets("", "mods", "", function()
+    Kristal.loadAssets("", "projects", "", function()
         Kristal.setDesiredWindowTitleAndIcon()
         -- Reload the current project directly
         if mode ~= "save" then

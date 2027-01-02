@@ -155,7 +155,7 @@ end
 
 function MainMenu:focus()
     if not TARGET_MOD and not self.mod_list.loading_mods then
-        local mod_paths = love.filesystem.getDirectoryItems("mods")
+        local mod_paths = love.filesystem.getDirectoryItems("projects")
         if not Utils.equal(mod_paths, self.mod_list.last_loaded) then
             self.mod_list:reloadMods()
             self.mod_list.last_loaded = mod_paths

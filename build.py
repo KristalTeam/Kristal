@@ -152,9 +152,12 @@ ignorefiles = [
     "output"
 ]
 
-# Ignore mods folder if not building as a standalone fangame
+if os.path.exists(os.path.join(kristal_path, "mods")):
+    print("Warning: \"mods\" folder exists, but Kristal no longer reads from it. Please rename your \"mods\" folder to \"projects\" instead.")
+
+# Ignore projects folder if not building as a standalone fangame
 if not is_standalone:
-    ignorefiles.append("mods")
+    ignorefiles.append("projects")
 
 try:
     for file in os.listdir(kristal_path):
@@ -287,11 +290,11 @@ try:
 except FileExistsError:
     pass
 
-shutil.copytree(os.path.join(kristal_path, "mods", "example", "assets"), os.path.join(build_path, "example", "assets"))
-shutil.copytree(os.path.join(kristal_path, "mods", "example", "scripts"), os.path.join(build_path, "example", "scripts"))
-shutil.copy(os.path.join(kristal_path, "mods", "example", "mod.json"), os.path.join(build_path, "example", "mod.json"))
-shutil.copy(os.path.join(kristal_path, "mods", "example", "mod.lua"), os.path.join(build_path, "example", "mod.lua"))
-shutil.copy(os.path.join(kristal_path, "mods", "example", "example.tiled-project"), os.path.join(build_path, "example", "example.tiled-project"))
+shutil.copytree(os.path.join(kristal_path, "projects", "example", "assets"), os.path.join(build_path, "example", "assets"))
+shutil.copytree(os.path.join(kristal_path, "projects", "example", "scripts"), os.path.join(build_path, "example", "scripts"))
+shutil.copy(os.path.join(kristal_path, "projects", "example", "mod.json"), os.path.join(build_path, "example", "mod.json"))
+shutil.copy(os.path.join(kristal_path, "projects", "example", "mod.lua"), os.path.join(build_path, "example", "mod.lua"))
+shutil.copy(os.path.join(kristal_path, "projects", "example", "example.tiled-project"), os.path.join(build_path, "example", "example.tiled-project"))
 
 shutil.make_archive(os.path.join(output_path, "example-project"), 'zip', os.path.join(build_path, "example"))
 

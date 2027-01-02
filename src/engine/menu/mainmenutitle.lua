@@ -88,9 +88,9 @@ function MainMenuTitle:onKeyPressed(key, is_repeat)
         elseif option == "modfolder" then
             -- FIXME: the game might freeze when using love.system.openURL to open a file directory
             if (love.system.getOS() == "Windows") then
-                os.execute('start /B \"\" \"' .. love.filesystem.getSaveDirectory() .. '/mods\"')
+                os.execute('start /B \"\" \"' .. love.filesystem.getSaveDirectory() .. '/projects\"')
             else
-                love.system.openURL("file://" .. love.filesystem.getSaveDirectory() .. "/mods")
+                love.system.openURL("file://" .. love.filesystem.getSaveDirectory() .. "/projects")
             end
 
         elseif option == "options" then

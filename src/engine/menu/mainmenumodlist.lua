@@ -199,7 +199,7 @@ function MainMenuModList:draw()
                 { 1, 1, 1, 1 },
                 "Welcome to Kristal,\nthe DELTARUNE fangame engine!\n\nAdd projects to the ",
                 { 1, 1, 0, 1 },
-                "\"mods\" folder",
+                "\"projects\" folder",
                 { 1, 1, 1, 1 },
                 "\nto continue."
             }
@@ -339,7 +339,7 @@ function MainMenuModList:reloadMods()
     self.loading_mods = true
 
     Kristal.Mods.clear()
-    Kristal.loadAssets("", "mods", "", function()
+    Kristal.loadAssets("", "projects", "", function()
         if #Kristal.Mods.failed_mods > 0 then
             self.menu:setState("MODERROR")
         end
@@ -424,7 +424,7 @@ function MainMenuModList:buildModListFavorited()
     end
 
     -- Remember the loaded structure of the mods directory
-    self.last_loaded = love.filesystem.getDirectoryItems("mods")
+    self.last_loaded = love.filesystem.getDirectoryItems("projects")
 
     -- Keep the list scrolled at the previously selected mod, if it exists, or start at the first mod
     local keep_button, keep_index = self.list:getById(last_selected)
@@ -551,7 +551,7 @@ function MainMenuModList:buildModList()
     end
 
     -- Remember the loaded structure of the mods directory
-    self.last_loaded = love.filesystem.getDirectoryItems("mods")
+    self.last_loaded = love.filesystem.getDirectoryItems("projects")
 
     -- Keep the list scrolled at the previously selected mod, if it exists, or start at the first mod
     local keep_button, keep_index = self.list:getById(last_selected)

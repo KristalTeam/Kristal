@@ -56,7 +56,7 @@ function Loading:beginLoad()
     self.loading_state = Loading.States.LOADING
 
     Kristal.loadAssets("", "all", "")
-    Kristal.loadAssets("", "mods", "", function()
+    Kristal.loadAssets("", "projects", "", function()
         self.loading_state = Loading.States.DONE
 
         Assets.saveData()
