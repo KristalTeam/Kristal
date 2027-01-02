@@ -176,7 +176,7 @@ function ModButton:draw()
     local ver_name = ver_compat and self.version or (self.version .. " (!)")
 
     if self.mod and (self.mod.dev ~= false) then
-        ver_name = ver_name .. " (Dev)" -- Mark dev mods with a tag
+        ver_name = ver_name .. " (Dev)" -- Mark dev projects with a tag
     end
 
     local ver_x = self.width - 4 - self.subfont:getWidth(ver_name)

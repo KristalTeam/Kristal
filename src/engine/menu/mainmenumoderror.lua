@@ -37,7 +37,7 @@ end
 
 function MainMenuModError:draw()
     local failed_mods = Kristal.Mods.failed_mods or {}
-    local plural = #failed_mods == 1 and "mod" or "mods"
+    local plural = #failed_mods == 1 and "project" or "projects"
     Draw.printShadow({{255, 255, 0}, tostring(#failed_mods), {255, 255, 255}, " " .. plural .. " failed to load!"}, -1, 96, 2, "center", 640)
 
     local moderrors = 0
