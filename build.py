@@ -5,7 +5,7 @@ import sys
 import shutil
 import grope
 from pe_tools import parse_pe, IMAGE_DIRECTORY_ENTRY_RESOURCE
-from pe_tools.rsrc import parse_pe_resources, pe_resources_prepack, parse_prelink_resources, KnownResourceTypes
+from pe_tools.rsrc import pe_resources_prepack, parse_prelink_resources, KnownResourceTypes
 from pe_tools.version_info import parse_version_info, VersionInfo
 
 ver_str = "0.1.0"
@@ -112,7 +112,7 @@ def fatal(error):
     print(error)
     sys.exit(1)
 
-parser = argparse.ArgumentParser(prog="kristal_build.py", description='Utility script to compile Kristal.')
+parser = argparse.ArgumentParser(prog="kristal_build.py", description='Utility script to compile Kristal for official builds.')
 parser.add_argument('--love', nargs=1, help='The path to the LÖVE folder (not the executable)')
 parser.add_argument('--kristal', nargs=1, help='The path to the Kristal folder')
 
@@ -120,6 +120,13 @@ args = parser.parse_args()
 
 if args.kristal:
     kristal_path = args.kristal[0]
+
+print("""This script is intended for compiling Kristal's official builds.
+
+If you are creating a fangame, this will not be very useful without modifications.
+If you are attempting to use Kristal from sources, please follow our guide instead:
+https://kristal.cc/wiki/downloading#running-kristal-from-sources
+""")
 
 print(f"Compiling Kristal...")
 
